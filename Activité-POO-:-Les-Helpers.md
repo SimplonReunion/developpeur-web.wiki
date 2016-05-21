@@ -42,3 +42,10 @@ Créer une classe ```Form``` qui s'occupera de gérer les différents éléments
 * Une checkbox
 
 Créer une class ```Html``` qui va générer différents éléments html : 
+* Lier des Fichiers CSS
+* Créer des Balises meta
+* Lier des Images
+* Créer des Liens
+* Lier des Fichiers Javascript
+
+Vous devez créer ces classes en pensant qu'elles devront être utilisées par un autre développeur. Utiliser des noms de propriétés et de méthodes qui ont du sens, restez simple et commentez votre code.
