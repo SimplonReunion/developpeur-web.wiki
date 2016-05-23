@@ -13,7 +13,7 @@ On va organiser notre application en 3 parties : **M**odels, **V**iews, **C**ont
 * La *View* se concentre uniquement sur l'affichage. Elle ne fait qu'afficher ce que le *controller* lui passe. Bien souvent, mais pas tout le temps, des *models*.
 * Le *Controller* fait le lien entre le *Model* et la *View*. Il s'occupe à chercher les bonnes données en utilisant les bons *models* pour après le passer à la *view*. 
 
-![Schéma MVC](http://www.cyblance.com/development/mvc-frame-work)*
+![Schéma MVC](http://www.cyblance.com/wp-content/uploads/2013/06/ash-mvc-architecture11.gif)*
 
 # Ressources 
 
@@ -21,4 +21,4 @@ On va organiser notre application en 3 parties : **M**odels, **V**iews, **C**ont
 
 # Credits 
 
-* [cyblanc.com](http://www.cyblance.com/development/mvc-frame-work)
+* [cyblanc.com](http://www.cyblance.com)
