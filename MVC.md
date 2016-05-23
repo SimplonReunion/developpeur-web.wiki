@@ -6,7 +6,7 @@ Pour ranger un peu tout ça on va utiliser le MVC.
 
 Le MVC est ce qu'on appelle un *design pattern* autrement dit un modèle sur lequel on va se baser pour organiser nos fichiers et donc notre code.
 
-## Comment ça marche
+# Comment ça marche
 
 On va organiser notre application en 3 parties : **M**odels, **V**iews, **C**ontrollers.
 * Le *Model* gère les données stockées (en base de données, dans un fichier, etc.) Si on veut récupérer ou insérer un élément en base de données, on passera par un *model*.
@@ -14,6 +14,14 @@ On va organiser notre application en 3 parties : **M**odels, **V**iews, **C**ont
 * Le *Controller* fait le lien entre le *Model* et la *View*. Il s'occupe à chercher les bonnes données en utilisant les bons *models* pour après le passer à la *view*. 
 
 ![Schéma MVC](http://www.cyblance.com/wp-content/uploads/2013/06/ash-mvc-architecture11.gif)*
+
+# En pratique
+
+On va mettre en place une mini architecture MVC. On va rester le plus simple possible.
+
+**Ce que l'on vient de faire est juste un exemple et n'est pas du tout optimal ! C'est une base pour comprendre les principes. **
+
+
 
 
 # Ressources 
