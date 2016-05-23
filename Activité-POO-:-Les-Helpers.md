@@ -1,8 +1,8 @@
 # Objectif 
 
-Comme vous avez pu le voir, nous pouvons intégrer du PHP dans du HTML. ça devient très vite difficile à lire avec les ouvertures et fermetures successifs des balises PHP et l'alternance entre PHPet HTML.
+Comme vous avez pu le voir, nous pouvons intégrer du PHP dans du HTML. Cependant, ça devient très vite difficile à lire avec les ouvertures et fermetures successifs des balises PHP et l'alternance entre PHP et HTML.
 
-Nous allons minimiser autant que possible cette alternance en créant des classes PHP qui vont générer de l'HTML.
+Nous allons minimiser autant que possible cette alternance en créant des classes PHP qui vont générer de l'HTML directement.
 
 Vous allez comprendre par exemple. Imaginez un formulaire d'une page de modification. 
 
@@ -13,11 +13,11 @@ Vous allez comprendre par exemple. Imaginez un formulaire d'une page de modifica
     <input type="submit" value="Modifier" >
 </form>
 ```
-Les variables ```$action```, ```$nom``` et ```$prenom``` possèdes des valeurs directement récupérées de la base de données.
+Les variables ```$action```, ```$nom``` et ```$prenom``` possèdent des valeurs directement récupérées de la base de données.
 
 Comme vous pouvez le voir, l'HTML et le PHP sont mêlés. 
 
-En créant une classe ```Form``` qui gère la génération du formulaire on aura un code plus lisible.
+Pour minimiser cela, nous pouvons créer une classe ```Form``` qui gère la génération du formulaire. On aura un code peu plus lisible.
 ```php
 echo $form = new Form();
 echo $form->create($action); // créer le début du formulaire
@@ -26,23 +26,23 @@ echo $form->text('prenom',$prenom); // créer un input de type texte avec comme 
 echo $form->submit('Modifier'); //Créer un bouton pour soumettre le formulaire se nommant Modifier
 echo $form->end(); //fermer le formulaire
 ```
-Nous jonglons moins avec l'ouverture et les fermetures de formulaires.
+Nous jonglons moins avec l'ouverture et les fermetures de balises php ```<?php ?>```.
 
-Il y a bien d'autres avantages d'utiliser du PHP pour générer de l'HTML.
+Il y a bien d'autres avantages d'utiliser du PHP pour générer de l'HTML, notamment bénéficier de la puissance de PHP pour personnaliser le code généré selon un simple paramètre :)
 
 # Activité 
 
-Créer une classe ```Form``` qui s'occupera de gérer les différents éléments du formulaires. Cette classe devra des méthodes et des propriétés afin de pouvoir générer :
-* le début d'un formulaire
-* Un input text
-* Un select
-* Un bouton submit
-* Un textarea
-* Un radio button
-* Une checkbox
+Créer une classe ```Form``` qui s'occupera de générer les différents éléments du formulaires. Cette classe devra avoir des méthodes et des propriétés afin de pouvoir générer :
+* le début d'un formulaire ```html <form ...>```
+* Un input text ```html <input type="text"...>```
+* Un select ```html <select ...> ...</select>```
+* Un bouton submit ```html <button type="submit"></button>"```
+* Un textarea ```html <textarea ...> ...</textarea>```
+* Un radio button ```html <textarea ...> ...</textarea>```
+* Une checkbox ```html <input type="radio"...>```
 
 Créer une class ```Html``` qui va générer différents éléments html : 
-* Lier des Fichiers CSS
+* Lier des Fichiers CSS ```html <link rel="stylesheet" ...>```
 * Créer des Balises meta
 * Lier des Images
 * Créer des Liens
