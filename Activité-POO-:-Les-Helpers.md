@@ -43,18 +43,18 @@ Créer une classe ```Form``` qui s'occupera de générer les différents éléme
 
 Créer une class ```Html``` qui va générer différents éléments html : 
 * Lier des Fichiers CSS ```html <link rel="stylesheet" ...>```
-* Créer des Balises meta
-* Lier des Images
-* Créer des Liens
-* Lier des Fichiers Javascript
+* Créer des Balises meta ```html <meta ...> ```
+* Lier des Images ```html <img src="..."> ```
+* Créer des Liens ```html <a href="..."> ```
+* Lier des Fichiers Javascript ```html <script src="..."></script>"
 
-Vous devez créer ces classes en pensant qu'elles devront être utilisées par un autre développeur. Utiliser des noms de propriétés et de méthodes qui ont du sens, restez simple et commentez votre code. 
+Vous devez créer ces classes en pensant qu'elles devront être utilisées par un autre développeur. Utilisez des noms de propriétés et de méthodes qui ont du sens, restez simple et commentez votre code. 
 
-Pour la classe ```Form``` Vous n'êtes pas obligé de vous baser sur l'exemple plus haut.
+> Pour la classe ```Form``` Vous n'êtes pas obligé de vous baser sur l'exemple plus haut.
 
 # Pour aller plus loin
 
-Créer une classe ```Validator``` qui va servir à valider les données envoyer par le formulaire.
+Créer une classe ```Validator``` qui va servir à valider les données envoyer par le formulaire. Cette classe contiendra des méthodes qui pourront valider une chaine de caractère, un entier, un nombre à virgule etc.
 
 # Ressources
 
