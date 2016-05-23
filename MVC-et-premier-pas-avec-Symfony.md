@@ -1,14 +1,24 @@
 # Qu'est ce que le MVC
 
+Jusqu'à maintenant, vous écrivez tout dans la même page : connexion à la base de données, récupération/insertion des données, mise en forme des données avec l'HTML. C'est un peu le bazar pour s'y retrouver. 
+ 
+Pour ranger un peu tout ça on va utiliser le MVC. 
+
 Le MVC est ce qu'on appelle un *design pattern* autrement dit un modèle sur lequel on va se baser pour organiser nos fichiers et donc notre code.
 
 ## Comment ça marche
 
 On va organiser notre application en 3 parties : **M**odels, **V**iews, **C**ontrollers.
-* Le *Model* gère les données. 
-* La *View* se concentre uniquement sur l'affichage. Elle ne fait qu'afficher ce que le *controller* lui passe
-* Le *Controller* fait le lien entre le *Model* et la *View* 
+* Le *Model* gère les données stockées (en base de données, dans un fichier, etc.) Si on veut récupérer ou insérer un élément en base de données, on passera par un *model*.
+* La *View* se concentre uniquement sur l'affichage. Elle ne fait qu'afficher ce que le *controller* lui passe. Bien souvent, mais pas tout le temps, des *models*.
+* Le *Controller* fait le lien entre le *Model* et la *View*. Il s'occupe à chercher les bonnes données en utilisant les bons *models* pour après le passer à la *view*. 
+
+![Schéma MVC](http://www.cyblance.com/development/mvc-frame-work)*
 
 # Ressources 
 
 [Le MVC](https://openclassrooms.com/courses/concevez-votre-site-web-avec-php-et-mysql/organiser-son-code-selon-l-architecture-mvc)
+
+# Credits 
+
+* [cyblanc.com](http://www.cyblance.com/development/mvc-frame-work)
