@@ -33,20 +33,20 @@ Il y a bien d'autres avantages d'utiliser du PHP pour générer de l'HTML, notam
 # Activité 
 
 Créer une classe ```Form``` qui s'occupera de générer les différents éléments du formulaires. Cette classe devra avoir des méthodes et des propriétés afin de pouvoir générer :
-* le début d'un formulaire ```html <form ...>```
-* Un input text ```html <input type="text"...>```
-* Un select ```html <select ...> ...</select>```
-* Un bouton submit ```html <button type="submit"></button>"```
-* Un textarea ```html <textarea ...> ...</textarea>```
-* Un radio button ```html <textarea ...> ...</textarea>```
-* Une checkbox ```html <input type="radio"...>```
+* le début d'un formulaire ```<form ...>```
+* Un input text ```<input type="text"...>```
+* Un select ```<select ...> ...</select>```
+* Un bouton submit ```<button type="submit"></button>"```
+* Un textarea ```<textarea ...> ...</textarea>```
+* Un radio button ```<textarea ...> ...</textarea>```
+* Une checkbox ```<input type="radio"...>```
 
 Créer une class ```Html``` qui va générer différents éléments html : 
-* Lier des Fichiers CSS ```html <link rel="stylesheet" ...>```
-* Créer des Balises meta ```html <meta ...> ```
-* Lier des Images ```html <img src="..."> ```
-* Créer des Liens ```html <a href="..."> ```
-* Lier des Fichiers Javascript ```html <script src="..."></script>"
+* Lier des Fichiers CSS ```<link rel="stylesheet" ...>```
+* Créer des Balises meta ```<meta ...> ```
+* Lier des Images ```<img src="..."> ```
+* Créer des Liens ```<a href="..."> ```
+* Lier des Fichiers Javascript ```<script src="..."></script>"
 
 Vous devez créer ces classes en pensant qu'elles devront être utilisées par un autre développeur. Utilisez des noms de propriétés et de méthodes qui ont du sens, restez simple et commentez votre code. 
 
