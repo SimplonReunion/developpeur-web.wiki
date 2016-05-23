@@ -8,9 +8,9 @@ Vous allez comprendre par exemple. Imaginez un formulaire d'une page de modifica
 
 ```php
 <form action="<?php echo $action; ?>" method="POST">
-    <input name="nom" value="<?php echo $nom ?>" />
-    <input name="prenom" value="<?php echo $prenom ?>" />
-    <input type="submit" value="Modifier" />
+    <input name="nom" value="<?php echo $nom ?>" >
+    <input name="prenom" value="<?php echo $prenom ?>" >
+    <input type="submit" value="Modifier" >
 </form>
 ```
 Les variables ```$action```, ```$nom``` et ```$prenom``` possèdes des valeurs directement récupérées de la base de données.
