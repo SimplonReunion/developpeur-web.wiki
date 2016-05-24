@@ -78,7 +78,7 @@ Le *dispatcher* va :
 * récupérer le contenu de la variable controller de l'URL
 * récupérer l'action, toujours de l'url
 * regarder si le controller existe
-* vérifier si l'action existe sur le controller
+* vérifier si l'action existe sur le controller (dans notre cas les actions sont read, create, update, delete)
 * appeler l'action sur le controller (avec en paramètre l'id si nécessaire)
 
 ```php
@@ -111,9 +111,108 @@ if (!method_exists($controller, $actionAsked)) {
 //Dispatch l'action vers le bon controller
 $controller->$actionAsked($id);
 ```
+## Le model
+
+Le *model* va interagir avec la base de données : 
+```php
+class Hiking{
+  protected $bdd;
+
+  public function __construct(){
+    //Connexion à la base de données
+    try {
+      $this->bdd = new PDO('mysql:host=localhost;dbname=reunion_island;charset=utf8', 'root', 'dfg11ert!');
+    }catch(Exception $e){
+      echo $e->getMessage();
+    }
+  }
+
+  /**
+   * retourner toutes les randonnées
+   * @return Array Tableau des données
+   */
+  public function readAll(){
+    return $this->bdd->query('SELECT  * FROM hiking')->fetchAll();
+  }
+
+  /**
+   * Créer une randonnée
+   * @param  string $name              nom de la randonnée
+   * @param  string $difficulty        difficulté de la randonnée
+   * @param  int $distance             distance à parcourir
+   * @param  string $duration          durée de la randonné
+   * @param  int $height_difference    dénivelé
+   * @return bool
+   */
+  public function create($name, $difficulty, $distance, $duration, $height_difference){
+
+  }
+
+  /**
+   * Mettre à jour une randonnée
+   * @param  string $name              nom de la randonnée
+   * @param  string $difficulty        difficulté de la randonnée
+   * @param  int $distance             distance à parcourir
+   * @param  string $duration          durée de la randonné
+   * @param  int $height_difference    dénivelé
+   * @return bool
+   */
+  public function update($id, $name, $difficulty, $distance, $duration, $height_difference){
+
+  }
+
+  /**
+   * Supprimer une randonnée
+   * @param  int $id identifiant de la randonnée
+   * @return bool
+   */
+  public function delete($id){
+
+  }
+}
+
+``` 
 
 ## Le controller
 
+Le controller va faire le lien entre le modèle et la vue. Le controller est composé d'*action*. Une action est tout simplement une méthode du controller. On a dit plus haut que le controller est composé de 4 actions : read, create, update, delete : 
+
+```php
+//controller/HikingController.php
+class HikingController{
+  /**
+   * the read action
+   * @return string the view name
+   */
+  public function read(){
+   
+  }
+
+  /**
+   * the update action
+   * @return string the view name
+   */
+  public function update(){
+
+  }
+
+  /**
+   * the create action
+   * @return string the view name
+   */
+  public function create(){
+
+  }
+
+  /**
+   * The delete action
+   */
+  public function delete(){
+
+  }
+}
+```
+Nous allons prendre en exemple l'action read. Pour rappel, l'action read récupère toutes les randonnées de la base de données.
 
 
 **Ce que l'on vient de faire est juste un exemple et n'est pas du tout optimal ! C'est une base pour comprendre les principes. **
@@ -124,7 +223,7 @@ $controller->$actionAsked($id);
 # Ressources 
 
 [Le MVC](https://openclassrooms.com/courses/concevez-votre-site-web-avec-php-et-mysql/organiser-son-code-selon-l-architecture-mvc)
-
+[Créer son propre framework](http://symfony.com/doc/current/create_framework/index.html)
 # Credits 
 
 * [cyblanc.com](http://www.cyblance.com)
