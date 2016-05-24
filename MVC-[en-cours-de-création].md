@@ -112,6 +112,8 @@ if (!method_exists($controller, $actionAsked)) {
 $controller->$actionAsked($id);
 ```
 
+## Le controller
+
 
 
 **Ce que l'on vient de faire est juste un exemple et n'est pas du tout optimal ! C'est une base pour comprendre les principes. **
