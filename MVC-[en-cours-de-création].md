@@ -52,7 +52,29 @@ Maintenant qu'on a les dossiers il faut déterminer nos fichiers. L'activité ra
 
 Notre architecture est posée mais comment faire pour appeler le bon *controller* ?
 
-Il faudrait avoir un script qui devrait choisir, selon la requête, quel *controller* appeler. 
+Il y a plusieurs solutions. On va opter pour un *dispatcher*.
+
+L'objectif est d'appeler à chaque fois le même script, le *dispatcher*, et selon l'url il va "choisir" le bon *controller*.
+
+Vous avez remarqué le fichier index.php ? C'est lui qui sera notre *dispacher*.
+
+Pour rester simple on va se fixer un modèle d'URL à respecter. On va dire que chaque URL doivent contenir les variables *controller* et *action*. Les liens pour les différentes pages deviennent : 
+
+* read : index.php?controller=Hiking&action=read
+* update : index.php?controller=Hiking&action=update
+* create : index.php?controller=Hiking&action=create
+* delete : index.php?controller=Hiking&action=delete 
+
+Vous allez me dire que certaines action ont besoin de id, comme update ou delete. Et vous avez raison. Nous allons donc ajouter un troisième paramètre qu'on appellera id. Ce qui donne : 
+
+* read : index.php?controller=Hiking&action=read
+* update : index.php?controller=Hiking&action=update&id=18
+* create : index.php?controller=Hiking&action=create
+* delete : index.php?controller=Hiking&action=delete&id=5 
+
+Ce n'est pas très évolutif et assez contraignant mais encore une fois, ici, le but c'est de comprendre le concept du MVC.
+
+ 
 
 
 
