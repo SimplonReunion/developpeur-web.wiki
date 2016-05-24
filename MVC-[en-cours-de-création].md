@@ -113,11 +113,15 @@ $controller->$actionAsked($id);
 ```
 ## Le model
 
-Le *model* va interagir avec la base de données : 
+Le *model* va interagir avec la base de données. Pour cet exemple, dans le constructeur du model, on va créer un objet ```PDO``` qu'on va affecter à la propriété ```bdd``` : 
 ```php
+//model/Hiking.php
 class Hiking{
   protected $bdd;
 
+  /**
+  * Constructeur
+  */
   public function __construct(){
     //Connexion à la base de données
     try {
@@ -132,7 +136,7 @@ class Hiking{
    * @return Array Tableau des données
    */
   public function readAll(){
-    return $this->bdd->query('SELECT  * FROM hiking')->fetchAll();
+   
   }
 
   /**
@@ -172,10 +176,18 @@ class Hiking{
 }
 
 ``` 
+Pour que ce soit plus concret, nn va définir la fonction qui sert à récupérer toutes les randonnées ```readAll()``` : 
+```php
+public function readAll(){
+    return $this->bdd->query('SELECT  * FROM hiking')->fetchAll();
+ }
+```
+
+Maintenant qu'on peut récupérer les randonnées, il faut l'envoyer à la vue. C'est le boulot du *controller*
 
 ## Le controller
 
-Le controller va faire le lien entre le modèle et la vue. Le controller est composé d'*action*. Une action est tout simplement une méthode du controller. On a dit plus haut que le controller est composé de 4 actions : read, create, update, delete : 
+Le controller va faire le lien entre le *model* et la *view*. Le *controller* est composé d'*action*. Une action est tout simplement une méthode du *controller*. On a dit plus haut que le *controller* est composé de 4 actions : read, create, update, delete : 
 
 ```php
 //controller/HikingController.php
@@ -212,13 +224,46 @@ class HikingController{
   }
 }
 ```
-Nous allons prendre en exemple l'action read. Pour rappel, l'action read récupère toutes les randonnées de la base de données.
+Nous allons prendre en exemple l'action read. Pour rappel,lorsqu'on appelle cette action on doit récupérer toutes les randonnées et les afficher sous forme d'un tableau.
 
+Comme on veut récupérer des données de la base de données il faudra appelé créer le *model* ```Hiking``` et appeler la méthode ```readAll()```. 
+```php
+//controller/HikingController
+public function read(){
+    $hikingModel = new Hiking();
+    //Tableau des randonnées
+    $hikings = $hikingModel->readAll();
+    //"appelle" la view
+    include 'views/read.php';
+}
+```
+ 
+Vous avez remarqué le ```include``` à la fin de la méthode. Comme vous pouvez vous en doutez, c'est la *view* pour cette action.
 
-**Ce que l'on vient de faire est juste un exemple et n'est pas du tout optimal ! C'est une base pour comprendre les principes. **
+## La View
 
+C'est la partie la plus simple. On récupère les données envoyées par le *controller* et puis les met en forme.
+Dans notre cas, la *view* a accès à la variable ```hikings```
 
+```php
+<h1>Read</h1>
+<ul>
+<?php foreach($hikings as $hiking){ ?>
+  <li>
+    <?php echo $hiking['name']; ?>
+  </li>
+<?php } ?>
+</ul>
+```
 
+Et voilà ! Maintenant si on va l'adresse index.php?controller=Hiking&action=read on une liste de randonnées.
+
+# A votre tour
+Transformer ce que vous avez fait précédemment pour l'activité randonnée, en MVC comme ci-dessus.
+
+# Aller plus loin
+
+Ce que l'on vient de faire est juste un exemple et n'est pas du tout optimal ! C'est une base pour comprendre les principes.
 
 # Ressources 
 
