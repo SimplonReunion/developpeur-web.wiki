@@ -26,6 +26,7 @@ Comme nous allons séparer nos *views*,*models* et *controllers* on va tout de s
 |-controllers/
 |-models/
 |-views/
+|-index.php
 ```
 
 Maintenant qu'on a les dossiers il faut déterminer nos fichiers. L'activité randonnée étant plutôt simple on se retrouve avec :
@@ -39,12 +40,20 @@ Maintenant qu'on a les dossiers il faut déterminer nos fichiers. L'activité ra
 |-controllers/
 |---HikingController.php
 |-models/
-|---Hiking
+|---Hiking.php
 |-views/
 |---create.php
 |---update.php
-|---index.php
+|---read.php
+|-index.php
 ```
+
+# Comment choisir le bon contrôleur
+
+Notre architecture est posée mais comment faire pour appeler le bon *controller* ?
+
+Il faudrait avoir un script qui devrait choisir, selon la requête, quel *controller* appeler. 
+
 
 
 **Ce que l'on vient de faire est juste un exemple et n'est pas du tout optimal ! C'est une base pour comprendre les principes. **
