@@ -17,7 +17,35 @@ On va organiser notre application en 3 parties : **M**odels, **V**iews, **C**ont
 
 # En pratique
 
-On va mettre en place une mini architecture MVC. On va rester le plus simple possible.
+On va mettre en place une mini architecture MVC pour voir le principe. On va rester le plus simple possible en se concentrant sur la séparation des concepts.
+
+## Architecture de base 
+
+Comme nous allons séparer nos *views*,*models* et *controllers* on va tout de suite leur dossier : 
+```
+|-controllers/
+|-models/
+|-views/
+```
+
+Maintenant qu'on a les dossiers il faut déterminer nos fichiers. L'activité randonnée étant plutôt simple on se retrouve avec :
+* 1 *controller* qu'on appellera HikingController
+* 1 *model* qu'on appellera Hiking
+* 3 *views* : create.php, update.php, read.php
+
+À ce stade, l'architecture de fichier ressemble à ça : 
+
+```
+|-controllers/
+|---HikingController.php
+|-models/
+|---Hiking
+|-views/
+|---create.php
+|---update.php
+|---index.php
+```
+
 
 **Ce que l'on vient de faire est juste un exemple et n'est pas du tout optimal ! C'est une base pour comprendre les principes. **
 
