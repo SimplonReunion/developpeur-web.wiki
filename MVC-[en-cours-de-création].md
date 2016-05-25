@@ -277,8 +277,8 @@ Rassurez-vous, il y a des frameworks pour vous facilitez la tâche. Jetez un oei
 
 # Ressources 
 
-[Le MVC](https://openclassrooms.com/courses/concevez-votre-site-web-avec-php-et-mysql/organiser-son-code-selon-l-architecture-mvc)
-[Créer son propre framework](http://symfony.com/doc/current/create_framework/index.html)
-# Credits 
+* [Le MVC](https://openclassrooms.com/courses/concevez-votre-site-web-avec-php-et-mysql/organiser-son-code-selon-l-architecture-mvc)
+* [Créer son propre framework](http://symfony.com/doc/current/create_framework/index.html)
+### Credits 
 
 * [cyblanc.com](http://www.cyblance.com)
