@@ -57,5 +57,5 @@ Vous devez créer ces classes en pensant qu'elles devront être utilisées par u
 Créer une classe ```Validator``` qui va servir à valider les données envoyer par le formulaire. Cette classe contiendra des méthodes qui pourront valider une chaine de caractère, un entier, un nombre à virgule etc.
 
 # Ressources
-
+[Introduction à la POO](https://openclassrooms.com/courses/programmez-en-oriente-objet-en-php/introduction-a-la-poo)
 [Autoloading](https://www.grafikart.fr/formations/programmation-objet-php/autoload) de classes php
