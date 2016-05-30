@@ -1,5 +1,7 @@
 Créez une application qui permet à un utilisateur de publier des articles.
+
 Un article possède au minimum :  un titre, un texte et une date de création.
+
 Cette application aura 2 parties. Une partie "frontend" qui va lister toutes les articles et une partie "backend" qui va gérer la création, modification et suppression des pages.
 
 # Aller plus loin
