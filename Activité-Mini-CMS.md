@@ -4,8 +4,6 @@ Un article possède au minimum :  un titre, un texte et une date de création.
 
 Cette application aura 2 parties. Une partie "frontend" qui va lister toutes les articles et une partie "backend" qui va gérer la création, modification et suppression des pages.
 
-# Aller plus loin
-
 Mettre en place un système de login et de mot de passe pour protéger l'accès à la partie backend.
 
 Pour permettre une recherche plus rapide vous devez créer des catégories. chaque article peut être rangé dans une ou plusieurs catégories. Une catégorie peut contenir plusieurs articles.
