@@ -1,4 +1,4 @@
-Créez une application qui permet à un utilisateur de publier des articles.
+En se basant sur le framework Symfony, créez une application qui permet à un utilisateur de publier des articles.
 
 Un article possède au minimum :  un titre, un texte et une date de création.
 
