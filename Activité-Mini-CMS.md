@@ -11,3 +11,7 @@ Pour permettre une recherche plus rapide vous devez créer des catégories. chaq
 Faire une pagination pour n'afficher que 10 articles au maximum sur le frontend.
 
 Mettre en place un éditeur de texte WYSIWYG pour permettre à l'utilisateur (connecté) de faire de la mise en forme de texte. Vous avez le choix entre plusieurs éditeurs : CKeditor, tinyMCE, etc.
+
+# Ressources
+
+[Liste de super bundles Symfony](https://github.com/sitepoint/awesome-symfony)
