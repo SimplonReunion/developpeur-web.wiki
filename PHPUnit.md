@@ -33,5 +33,9 @@ Vous devez écrire les méthodes suivantes de la classe ```Exercice``` ainsi que
 
 > Chaque méthode doit avoir au minimum un test. Mais rien ne vous empêche d'en écrire plus pour être sûr de prendre en compte tous les cas.
 
+# Aller plus loin
+
+Si pour l'activité vous avez écrit les tests unitaires après avoir écrit les méthodes sachez qu'il faut faire l'inverse. En effet écrire le test avant le contenu de la méthode s'appelle faire du [TDD](http://code.tutsplus.com/tutorials/lets-tdd-a-simple-app-in-php--net-26186).
+
 # Ressources 
 [Documentation PHPUnit](https://phpunit.de/documentation.html)
