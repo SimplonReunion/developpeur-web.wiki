@@ -22,13 +22,16 @@ Voici une petite [vidéo](https://www.grafikart.fr/tutoriels/php/phpunit-test-un
 
 # Activité 
 
-Écrire vos premiers tests unitaires pour les fonctions suivantes  :
+Créer une classe appelée ```Exercice```. Vous allez tester ses méthodes.
+ 
+Vous devez écrire les méthodes suivantes de la classe ```Exercice``` ainsi que les tests unitaires:
+
 * la fonction *minimum* : retourne le plus petit nombre d'après un tableau passé en paramètre
 * la fonction *maximum* : retourne le plus grand nombre d'après un tableau passé en paramètre
 * la fonction *hellow* : Affiche le prénom d'une personne précédé par "Hellow M." si c'est un homme et de "Hellow Mlle" si c'est une femme. cette fonction accepte, comme paramètres, le prénom et le sexe de la personne.
 * la fonction *whereIsNumber* : retourne la position d'un nombre qui se trouve dans un tableau. Le nombre à rechercher et le tableau dans lequel il se trouve sont passés en paramètre.
 
-> Dans cette activité on utilise des fonctions mais cela fonctionne aussi avec les méthodes des classes.
+> Chaque méthode doit avoir au minimum un test. Mais rien ne vous empêche d'en écrire plus pour être sûr de prendre en compte tous les cas.
 
 # Ressources 
 [Documentation PHPUnit](https://phpunit.de/documentation.html)
