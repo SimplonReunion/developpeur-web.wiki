@@ -12,7 +12,6 @@ Wiki pour le cursus développeur web.
 * [Base de données et doctrines](http://symfony.com/doc/current/book/doctrine.html)
 * [Interface de connexion pour Symfony](https://github.com/FriendsOfSymfony/FOSUserBundle)
 * [Développez votre site web avec Symfony3](https://openclassrooms.com/courses/developpez-votre-site-web-avec-le-framework-symfony)
-* [Symfony 2 cheat sheets](http://www.symfony2cheatsheet.com)
 
 # AngularJS
 *Bientôt*
