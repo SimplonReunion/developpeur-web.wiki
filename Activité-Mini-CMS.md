@@ -18,6 +18,11 @@ Faire une pagination pour n'afficher que 10 articles au maximum sur le frontend.
 
 Mettre en place un éditeur de texte WYSIWYG pour permettre à l'utilisateur (connecté) de faire de la mise en forme de texte. Vous avez le choix entre plusieurs éditeurs : CKeditor, tinyMCE, etc.
 
+# Contraintes 
+
+* Vous serez par groupe de 3
+* Utilisez un seul compte github par groupe. 
+* Chaque personne du groupe doit avoir développé une fonctionnalité.
 
 # Aller plus loin
 
