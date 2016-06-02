@@ -2,6 +2,9 @@ Afin de tester votre logique vous allez réaliser des kata... dans d'autres lang
 
 Inscrivez-vous sur le site et commencez les kata ci-dessous. Faites-en le plus possible !
 
+Vous pouvez les faire dans l'ordre que vous voulez.
+
+
 # Ruby
 
 * [http://www.codewars.com/kata/zebulans-nightmare/ruby](http://www.codewars.com/kata/zebulans-nightmare/ruby)
