@@ -28,6 +28,8 @@ Mettre en place un éditeur de texte WYSIWYG pour permettre à l'utilisateur (co
 
 Mettre en place, dans le backend, un espace où un super utilisateur peut créer, désactiver ou modifier des utilisateurs.
 
+N'hésitez pas à mettre en place des fonctionnalités que vous estimez nécessaire pour faire du micro-blogging.
+
 # Ressources
 
 [Liste de super bundles Symfony](https://github.com/sitepoint/awesome-symfony)
