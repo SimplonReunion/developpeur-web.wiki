@@ -1,18 +1,18 @@
 # Objectif
 
-Créer un mini-cms que vous pourriez réutiliser pour faire un mini-site rapidement
+Créer un mini-cms que vous pourriez réutiliser pour faire un mini-site rapidement.
 
 # Qu'est ce qu'il faut faire ?
 
-En se basant sur le framework Symfony, créez une application qui permet à un utilisateur de publier des articles.
+En se basant sur le framework Symfony, créez une application qui permet à un utilisateur de gérer des articles.
 
 Un article possède au minimum :  un titre, un texte et une date de création, un champ pour définir s'il est accessible ou pas.
 
-Cette application aura 2 parties. Une partie "frontend", accessible à tout le monde, qui va lister toutes les articles et une partie "backend" qui va gérer la création, modification et suppression des pages.
+Cette application aura 2 parties. Une partie "frontend", accessible à tout le monde, qui va lister toutes les articles et une partie "backend", sécurisée, qui va gérer la création, modification et suppression des articles.
 
 Mettre en place un système de login et de mot de passe pour protéger l'accès à la partie backend.
 
-Pour permettre une recherche plus simple vous devez créer des catégories. Chaque article peut être rangé dans une ou plusieurs catégories. Une catégorie peut contenir plusieurs articles.
+Pour ordonner les articles vous mettrez en place un système de catégories. Chaque article peut être rangé dans une ou plusieurs catégories. Une catégorie peut contenir plusieurs articles.
 
 Faire une pagination pour n'afficher que 10 articles au maximum sur le frontend.
 
