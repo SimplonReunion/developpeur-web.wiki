@@ -1,4 +1,5 @@
 > Pour effectuer ce mini tuto vous devez avoir un projet Symfony 3 et un bundle. Pour ce cas nous avons créer un bundle qui s'appelle *SimplonReunionPlaygroundBundle*. 
+Vous devez aussi avoir ajouté aux fichiers *app/parameters.yml* le bon identifiant et mot de passe pour vous connecter à votre base de données MySQL.
 
 # Objectif
 
@@ -272,3 +273,23 @@ class Contact
     }
 }
 ```
+On remarque des choses importantes. Tout d'abord on import le *Mapping* de *Doctrine* qu'on renomme *ORM* 
+```
+use Doctrine\ORM\Mapping as ORM;
+```
+Et ensuite on voit plein de lignes en commentaires qui commencent par ```@ORM\```. 
+
+Qu'est ce que c'est ? 
+
+En fait ces commentaires vont permettre à Doctrine de créer la table, en base de données, correspondante à l'entité. 
+
+À ce stade, la table n'est pas encore créée en base de données. On va la créer à l'aide d'une autre commande qui va lire les annotations et les traduire en MySQL afin de créer la table correspondante à l'entité !
+```
+bin/console doctrine:schema:update --force
+```
+Vous remarquerez le paramètre ```--force``` qui *force* la mise à jour de la base. Avant toute opération sur la base, vous avez la possibilité de voir les requêtes qui vont être effectuées en faisant :
+
+```
+bin/console doctrine:schema:update --dump
+```
+
