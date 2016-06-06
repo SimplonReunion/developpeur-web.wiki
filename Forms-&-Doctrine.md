@@ -293,3 +293,52 @@ Vous remarquerez le paramètre ```--force``` qui *force* la mise à jour de la b
 bin/console doctrine:schema:update --dump
 ```
 
+## Insérer en base
+
+On a notre entité de créé ainsi que la table correspondante. Il est maintenant temps voir si tout cela fonctionne et d'insérer un *contact* en base en passant par un controller. 
+
+Je vais le mettre dans le controller par défaut de mon bundle *DefaultController* :
+
+```php
+namespace SimplonReunion\PlaygroundBundle\Controller;
+
+use Symfony\Bundle\FrameworkBundle\Controller\Controller;
+use Sensio\Bundle\FrameworkExtraBundle\Configuration\Route;
+use SimplonReunion\PlaygroundBundle\Entity\Contact;
+use SimplonReunion\PlaygroundBundle\Form\ContactType;
+
+class DefaultController extends Controller
+{
+    /**
+     * @Route("/insert",name="playground_insert")
+     */
+    public function insertAction(){
+      //Créer l'entité à enregistrer en base de données
+      $contact = new Contact();
+
+      //Rentrer les informations
+      $contact->setFirstname('Ernest');
+      $contact->setLastname('Debogue');
+      $contact->setTel('0262000000');
+      $contact->setEmail('ernest.debogue@yopmail.com');
+      $contact->setSubject('Test');
+      $contact->setMessage('Test message');
+
+      //Récupérer le gestionnaire d'entité. C'est lui qui va s'occuper des écriture en base
+      $em = $this->getDoctrine()->getManager();
+      //J'ajoute l'object $contact avec les informations comme objet à sauvegarder.
+      $em->persist($contact);
+      //Je lance l'action à faire sur la base, ici la sauvegarde
+      $em->flush();
+
+      //Retourne une vue basique. Juste afficher quelque chose. Si vous avez pas créé ce fichier, faites-le :)
+      return $this->render('SimplonReunionPlaygroundBundle:Default:insert.html.twig');
+    }
+}
+``` 
+Comment ça marche : 
+* On créé notre entité
+* On y insère des valeurs par les méthodes prévues à cet effet, 
+* On récupère le gestionnaire d'entité
+* On ajoute l'entité au gestionnaire pour la sauvegarde
+* Et on lance explicitement la sauvegarde en base
