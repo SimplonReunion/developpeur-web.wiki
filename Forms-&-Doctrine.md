@@ -1,5 +1,5 @@
 > Pour effectuer ce mini tuto vous devez avoir un projet Symfony 3 et un bundle. Pour ce cas nous avons créer un bundle qui s'appelle *SimplonReunionPlaygroundBundle*. 
-Vous devez aussi avoir ajouté aux fichiers *app/parameters.yml* le bon identifiant et mot de passe pour vous connecter à votre base de données MySQL.
+Vous devez aussi avoir ajouté aux fichiers *app/parameters.yml* le bon identifiant et mot de passe pour vous connecter à votre base de données MySQL. N'oubliez pas donner un nom à votre base, par défaut c'est *symfony*.
 
 # Objectif
 
@@ -293,6 +293,8 @@ Vous remarquerez le paramètre ```--force``` qui *force* la mise à jour de la b
 bin/console doctrine:schema:update --dump
 ```
 
+Vous pouvez le vérifier en regardant avec phpmyadmin.
+
 ## Insérer en base
 
 On a notre entité de créé ainsi que la table correspondante. Il est maintenant temps voir si tout cela fonctionne et d'insérer un *contact* en base en passant par un controller. 
@@ -342,3 +344,20 @@ Comment ça marche :
 * On récupère le gestionnaire d'entité
 * On ajoute l'entité au gestionnaire pour la sauvegarde
 * Et on lance explicitement la sauvegarde en base
+
+Pour faire fonctionner il suffit d'aller à l'url /insert puis de regarder avec phpmyadmin si dans la base de données, la table *contact* possède des enregistrement. Ça doit être le cas.
+
+C'est bien beau tout ça mais les informations sont rentrées en "dur", c'est écrit dans le code. Il faudrait un moyen plus dynamique... D'où les formulaires
+
+# Le formulaire
+
+Symfony possède un système de formulaire qui, dans la majorité des cas, vous simplifie le boulot. 
+
+Il y a plusieurs méthodes de travailler avec les formulaires et symfony. Nous allons opter pour la méthode où le formulaire est une classe dans un fichier à part. 
+
+Pour créer ce fichier vous avez aussi une ligne de commande ! Celle-ci prends en paramètre le nom de l'entité sur laquelle le formulaire devra se baser pour créer ses champs (input, select, etc.). Ce nom est composé du nom du bundle et du nom de l'entité :
+```
+bin/console doctrine:generate:form SimplonReunionPlaygroundBundle:Contact
+```
+> Rappelez-vous, dans mon cas, le bundle s'appelle *SimplonReunionPlaygroundBundle* et l'entité *Contact*
+
