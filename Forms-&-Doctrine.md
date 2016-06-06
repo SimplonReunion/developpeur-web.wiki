@@ -361,3 +361,85 @@ bin/console doctrine:generate:form SimplonReunionPlaygroundBundle:Contact
 ```
 > Rappelez-vous, dans mon cas, le bundle s'appelle *SimplonReunionPlaygroundBundle* et l'entité *Contact*
 
+Cette a commande a créé un fichier qui se trouve à *SimplonReunion/PlaygroundBundle/Form/ContactType.php*. Comme on est curieux on regarde ce qu'il y a à l'intérieur de ce fichier : 
+
+```php
+//src/SimplonReunion/PlaygroundBundle/Form/ContactType.php
+namespace SimplonReunion\PlaygroundBundle\Form;
+
+use Symfony\Component\Form\AbstractType;
+use Symfony\Component\Form\FormBuilderInterface;
+use Symfony\Component\OptionsResolver\OptionsResolver;
+
+class ContactType extends AbstractType
+{
+    /**
+     * @param FormBuilderInterface $builder
+     * @param array $options
+     */
+    public function buildForm(FormBuilderInterface $builder, array $options)
+    {
+        $builder
+            ->add('firstname')
+            ->add('lastname')
+            ->add('tel')
+            ->add('email')
+            ->add('subject')
+            ->add('message')
+        ;
+    }
+    
+    /**
+     * @param OptionsResolver $resolver
+     */
+    public function configureOptions(OptionsResolver $resolver)
+    {
+        $resolver->setDefaults(array(
+            'data_class' => 'SimplonReunion\PlaygroundBundle\Entity\Contact'
+        ));
+    }
+}
+```
+Ce qu'il faut remarquer ici c'est la fonction ```buildForm```. C'est à partir de cette méthode, que le système de formulaire de symfony se base pour afficher le formulaire dans la vue (avec Twig) et récupérer les informations postées en faisant le lien avec l'entité. Si c'est pas clair ça le deviendra bientôt.
+
+## Insérer en base par le formulaire
+
+Le formulaire est près mais il faut le créé explicitement. C'est le controller qui va s'occuper de ça. On modifie notre action ```insertAction``` : 
+
+```php
+namespace SimplonReunion\PlaygroundBundle\Controller;
+
+use Symfony\Bundle\FrameworkBundle\Controller\Controller;
+use Sensio\Bundle\FrameworkExtraBundle\Configuration\Route;
+use SimplonReunion\PlaygroundBundle\Entity\Contact;
+use SimplonReunion\PlaygroundBundle\Form\ContactType;
+use Symfony\Component\HttpFoundation\Request;
+
+class DefaultController extends Controller
+{
+    /**
+     * @Route("/insert",name="playground_insert")
+     */
+    public function insertAction(Request $request){
+      $contact = new Contact();
+
+      //créer le formulaire à partir ContactType en se basant sur l'entité Contact
+      $contactForm = $this->createForm(ContactType::class,$contact);
+
+      //Fait le lien entre les informations sousmises par le formulaire et l'entité Contact
+      $contactForm->handleRequest($request);
+
+      //Enregistrer le formulaire si celui a été soumis et s'il est valide
+      if ($contactForm->isSubmitted() && $contactForm->isValid()) {
+        $em = $this->getDoctrine()->getManager();
+        $em->persist($contact);
+        $em->flush();
+      }
+
+      return $this->render('SimplonReunionPlaygroundBundle:Default:insert.html.twig', array(
+        //transforme le formulaire pour être utilisable par Twig dans la vue
+        'contactFormXL'=>$contactForm->createView()
+      ));
+    }
+}
+```
