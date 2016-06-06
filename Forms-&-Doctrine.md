@@ -353,7 +353,7 @@ C'est bien beau tout ça mais les informations sont rentrées en "dur", c'est é
 
 Symfony possède un système de formulaire qui, dans la majorité des cas, vous simplifie le boulot. 
 
-Il y a plusieurs méthodes de travailler avec les formulaires et symfony. Nous allons opter pour la méthode où le formulaire est une classe dans un fichier à part. 
+Il y a plusieurs méthodes de travailler avec les formulaires et symfony. Nous allons opter pour la méthode où on  créé un type de formulaire dans un fichier à part. Cela permet de réutiliser un formulaire dans plusieurs actions.
 
 Pour créer ce fichier vous avez aussi une ligne de commande ! Celle-ci prends en paramètre le nom de l'entité sur laquelle le formulaire devra se baser pour créer ses champs (input, select, etc.). Ce nom est composé du nom du bundle et du nom de l'entité :
 ```
