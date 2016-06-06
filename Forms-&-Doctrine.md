@@ -1,0 +1,274 @@
+> Pour effectuer ce mini tuto vous devez avoir un projet Symfony 3 et un bundle. Pour ce cas nous avons créer un bundle qui s'appelle *SimplonReunionPlaygroundBundle*. 
+
+# Objectif
+
+Créer un formulaire pour enregistrer les données en base de données.
+
+# Création de l'entité
+
+Avant de commencer à créer réellement le formulaire, nous allons créer l'entité *Contact*. Une entité est un simple objet PHP qui contient les données à enregistrer en base. Pour cela vous pouvez soit la classe à la main ou soit utiliser une commande mise à disposition par Symfony. 
+
+Comme on est astucieux, on va faire cela. On ouvre la console et on va à la racine de notre répertoire symfony : 
+```
+bin/console doctrine:generate:entity  
+```
+
+Vous devez répondre aux différentes questions posées par la commande. Tout d'abord le nom de votre entité. On va l'appeler *Contact* :
+```
+The Entity shortcut name: SimplonReunionPlaygroundBundle:Contact
+```
+
+Ensuite elle nous demande où elle peut retrouver les informations qui vont faire correspondre les propriétés de l'entité *Contact* et les champs en base de données. Pour cela vous avez plusieurs choix. Nous prendrons le choix par défaut *annotations* (donc il suffit juste d'appuyer sur "entrée").
+
+```
+Determine the format to use for the mapping information.
+
+Configuration format (yml, xml, php, or annotation) [annotation]: 
+```
+
+Elle nous demande maintenant de créer les propriétés de *Contact*. Il faudra rentrer un à un les différents champs qui sont *firstname, lastname, tel, email, subject, message*. Ne le les faites pas tous en même temps ! Une propriété par demande. Vous verrez que pour chaque propriété vous devrez choisir le type, la taille, si c'est null par défaut et si c'est unique. À vous de choisir.
+
+> Pour choisir le type, vous n'avez pas à deviner. La commande vous affiche une liste des types disponibles.
+
+```
+Instead of starting with a blank entity, you can add some fields now.
+Note that the primary key will be added automatically (named id).
+
+Available types: array, simple_array, json_array, object, 
+boolean, integer, smallint, bigint, string, text, datetime, datetimetz, 
+date, time, decimal, float, binary, blob, guid.
+
+New field name (press <return> to stop adding fields):
+```
+
+Une fois que vous avez rentré tous les propriétés, lorsque la commande affiche de nouveau  :
+```
+New field name (press <return> to stop adding fields):
+```
+Appuyez directement sur "entrée". Comme cela la commande comprendra que vous ne voulez plus rajouter de propriétés et qu'elle peut créer l'entité.
+
+À la fin la commande vous affiche que tout c'est bien passé et qu'elle a tout créé dans le répertoire de *Entity* de votre bundle. Dans mon cas elle a créé le fichier SimplonReunion/PlaygroundBundle/Entity/Contact.php
+
+En regardant ce fichier on voit :
+```php
+//SimplonReunion/PlaygroundBundle/Entity/Contact.php
+
+namespace SimplonReunion\PlaygroundBundle\Entity;
+
+use Doctrine\ORM\Mapping as ORM;
+
+/**
+ * Contact
+ *
+ * @ORM\Table(name="contact")
+ * @ORM\Entity(repositoryClass="SimplonReunion\PlaygroundBundle\Repository\ContactRepository")
+ */
+class Contact
+{
+    /**
+     * @var int
+     *
+     * @ORM\Column(name="id", type="integer")
+     * @ORM\Id
+     * @ORM\GeneratedValue(strategy="AUTO")
+     */
+    private $id;
+
+    /**
+     * @var string
+     *
+     * @ORM\Column(name="firstname", type="string", length=255)
+     */
+    private $firstname;
+
+    /**
+     * @var string
+     *
+     * @ORM\Column(name="lastname", type="string", length=255)
+     */
+    private $lastname;
+
+    /**
+     * @var string
+     *
+     * @ORM\Column(name="tel", type="string", length=255)
+     */
+    private $tel;
+
+    /**
+     * @var string
+     *
+     * @ORM\Column(name="email", type="string", length=255, unique=true)
+     */
+    private $email;
+
+    /**
+     * @var string
+     *
+     * @ORM\Column(name="subject", type="string", length=255)
+     */
+    private $subject;
+
+    /**
+     * @var string
+     *
+     * @ORM\Column(name="message", type="text")
+     */
+    private $message;
+
+
+    /**
+     * Get id
+     *
+     * @return int
+     */
+    public function getId()
+    {
+        return $this->id;
+    }
+
+    /**
+     * Set firstname
+     *
+     * @param string $firstname
+     *
+     * @return Contact
+     */
+    public function setFirstname($firstname)
+    {
+        $this->firstname = $firstname;
+
+        return $this;
+    }
+
+    /**
+     * Get firstname
+     *
+     * @return string
+     */
+    public function getFirstname()
+    {
+        return $this->firstname;
+    }
+
+    /**
+     * Set lastname
+     *
+     * @param string $lastname
+     *
+     * @return Contact
+     */
+    public function setLastname($lastname)
+    {
+        $this->lastname = $lastname;
+
+        return $this;
+    }
+
+    /**
+     * Get lastname
+     *
+     * @return string
+     */
+    public function getLastname()
+    {
+        return $this->lastname;
+    }
+
+    /**
+     * Set tel
+     *
+     * @param string $tel
+     *
+     * @return Contact
+     */
+    public function setTel($tel)
+    {
+        $this->tel = $tel;
+
+        return $this;
+    }
+
+    /**
+     * Get tel
+     *
+     * @return string
+     */
+    public function getTel()
+    {
+        return $this->tel;
+    }
+
+    /**
+     * Set email
+     *
+     * @param string $email
+     *
+     * @return Contact
+     */
+    public function setEmail($email)
+    {
+        $this->email = $email;
+
+        return $this;
+    }
+
+    /**
+     * Get email
+     *
+     * @return string
+     */
+    public function getEmail()
+    {
+        return $this->email;
+    }
+
+    /**
+     * Set subject
+     *
+     * @param string $subject
+     *
+     * @return Contact
+     */
+    public function setSubject($subject)
+    {
+        $this->subject = $subject;
+
+        return $this;
+    }
+
+    /**
+     * Get subject
+     *
+     * @return string
+     */
+    public function getSubject()
+    {
+        return $this->subject;
+    }
+
+    /**
+     * Set message
+     *
+     * @param string $message
+     *
+     * @return Contact
+     */
+    public function setMessage($message)
+    {
+        $this->message = $message;
+
+        return $this;
+    }
+
+    /**
+     * Get message
+     *
+     * @return string
+     */
+    public function getMessage()
+    {
+        return $this->message;
+    }
+}
+```
