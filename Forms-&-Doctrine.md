@@ -1,5 +1,5 @@
-> Pour effectuer ce mini tuto vous devez avoir un projet Symfony 3 et un bundle. Pour ce cas nous avons créer un bundle qui s'appelle *SimplonReunionPlaygroundBundle*. 
-Vous devez aussi avoir ajouté aux fichiers *app/parameters.yml* le bon identifiant et mot de passe pour vous connecter à votre base de données MySQL. N'oubliez pas donner un nom à votre base, par défaut c'est *symfony*.
+> Pour effectuer ce mini tuto vous devez avoir un projet Symfony 3 et un bundle perso. Pour ce cas nous avons créer un bundle qui s'appelle *SimplonReunionPlaygroundBundle*. 
+Vous devez aussi avoir ajouté au fichier *app/parameters.yml* le bon identifiant et mot de passe pour vous connecter à votre base de données MySQL. N'oubliez pas de donner un nom à votre base, par défaut c'est *symfony*.
 
 # Objectif
 
@@ -7,14 +7,14 @@ Créer un formulaire pour enregistrer les données en base de données.
 
 # Création de l'entité
 
-Avant de commencer à créer réellement le formulaire, nous allons créer l'entité *Contact*. Une entité est un simple objet PHP qui contient les données à enregistrer en base. Pour cela vous pouvez soit la classe à la main ou soit utiliser une commande mise à disposition par Symfony. 
+Avant de commencer à créer réellement le formulaire, nous allons créer l'entité *Contact*. Une entité est un simple objet PHP qui contient les données à enregistrer en base. Pour cela vous pouvez soit créer la classe à la main ou soit utiliser une commande mise à disposition par Symfony pour la créer pour vous. 
 
-Comme on est astucieux, on va faire cela. On ouvre la console et on va à la racine de notre répertoire symfony : 
+Comme on est astucieux, on va faire cela. On ouvre la console et on va à la racine de notre répertoire Symfony : 
 ```
 bin/console doctrine:generate:entity  
 ```
 
-Vous devez répondre aux différentes questions posées par la commande. Tout d'abord le nom de votre entité. On va l'appeler *Contact* :
+Vous devez répondre aux différentes questions posées par la commande. Tout d'abord le nom de votre entité. On va l'appeler *Contact*. Ce nom doit être précédé par le nom du bundle. Comme ça on est sûr qu'on utilise bien la bonne classe dans le bon bundle :
 ```
 The Entity shortcut name: SimplonReunionPlaygroundBundle:Contact
 ```
@@ -27,7 +27,8 @@ Determine the format to use for the mapping information.
 Configuration format (yml, xml, php, or annotation) [annotation]: 
 ```
 
-Elle nous demande maintenant de créer les propriétés de *Contact*. Il faudra rentrer un à un les différents champs qui sont *firstname, lastname, tel, email, subject, message*. Ne le les faites pas tous en même temps ! Une propriété par demande. Vous verrez que pour chaque propriété vous devrez choisir le type, la taille, si c'est null par défaut et si c'est unique. À vous de choisir.
+Elle nous demande maintenant de créer les propriétés de *Contact*. Il faudra rentrer un à un les différentes
+propriétés qui sont *firstname, lastname, tel, email, subject, message*. Ne le les faites pas toutes en même temps ! Une propriété par demande. Vous verrez que pour chaque propriété vous devrez choisir le type, la taille, si elle peut être null par défaut et si c'est elle est unique. À vous de choisir.
 
 > Pour choisir le type, vous n'avez pas à deviner. La commande vous affiche une liste des types disponibles.
 
@@ -42,13 +43,13 @@ date, time, decimal, float, binary, blob, guid.
 New field name (press <return> to stop adding fields):
 ```
 
-Une fois que vous avez rentré tous les propriétés, lorsque la commande affiche de nouveau  :
+Une fois que vous avez rentré toutes les propriétés, lorsque la commande affiche de nouveau  :
 ```
 New field name (press <return> to stop adding fields):
 ```
-Appuyez directement sur "entrée". Comme cela la commande comprendra que vous ne voulez plus rajouter de propriétés et qu'elle peut créer l'entité.
+Appuyez directement sur "entrée". La commande comprendra que vous ne voulez plus rajouter de propriétés et qu'elle peut créer l'entité.
 
-À la fin la commande vous affiche que tout c'est bien passé et qu'elle a tout créé dans le répertoire de *Entity* de votre bundle. Dans mon cas elle a créé le fichier SimplonReunion/PlaygroundBundle/Entity/Contact.php
+À la fin, la commande vous affiche que tout s'est bien passé et qu'elle a tout créé dans le répertoire de *Entity* de votre bundle. Dans notre cas elle a créé le fichier SimplonReunion/PlaygroundBundle/Entity/Contact.php
 
 En regardant ce fichier on voit :
 ```php
@@ -273,7 +274,7 @@ class Contact
     }
 }
 ```
-On remarque des choses importantes. Tout d'abord on import le *Mapping* de *Doctrine* qu'on renomme *ORM* 
+On remarque des choses importantes. Tout d'abord on import le *Mapping* de *Doctrine* qu'on renomme en *ORM* 
 ```
 use Doctrine\ORM\Mapping as ORM;
 ```
@@ -281,9 +282,9 @@ Et ensuite on voit plein de lignes en commentaires qui commencent par ```@ORM\``
 
 Qu'est ce que c'est ? 
 
-En fait ces commentaires vont permettre à Doctrine de créer la table, en base de données, correspondante à l'entité. 
+En fait, ces commentaires vont permettre à Doctrine de créer la table et les champs, en base de données, correspondantes à l'entité. 
 
-À ce stade, la table n'est pas encore créée en base de données. On va la créer à l'aide d'une autre commande qui va lire les annotations et les traduire en MySQL afin de créer la table correspondante à l'entité !
+À ce stade, la table n'est pas encore créée en base. On va le faire à l'aide d'une autre commande qui va lire les annotations et les traduire en MySQL afin de créer la table correspondante à l'entité !
 ```
 bin/console doctrine:schema:update --force
 ```
@@ -293,11 +294,11 @@ Vous remarquerez le paramètre ```--force``` qui *force* la mise à jour de la b
 bin/console doctrine:schema:update --dump
 ```
 
-Vous pouvez le vérifier en regardant avec phpmyadmin.
+Une fois la commande effectuée avec le paramètre ```--force``` Vous pouvez le vérifier en regardant avec phpmyadmin.
 
 ## Insérer en base
 
-On a notre entité de créé ainsi que la table correspondante. Il est maintenant temps voir si tout cela fonctionne et d'insérer un *contact* en base en passant par un controller. 
+On a notre entité de créée ainsi que la table correspondante. Il est maintenant temps de voir si tout cela fonctionne et d'insérer un *contact* en base en passant par un controller. 
 
 Je vais le mettre dans le controller par défaut de mon bundle *DefaultController* :
 
@@ -318,7 +319,7 @@ class DefaultController extends Controller
       //Créer l'entité à enregistrer en base de données
       $contact = new Contact();
 
-      //Rentrer les informations
+      //Rentrer les informations dans l'entité
       $contact->setFirstname('Ernest');
       $contact->setLastname('Debogue');
       $contact->setTel('0262000000');
@@ -326,42 +327,42 @@ class DefaultController extends Controller
       $contact->setSubject('Test');
       $contact->setMessage('Test message');
 
-      //Récupérer le gestionnaire d'entité. C'est lui qui va s'occuper des écriture en base
+      //Récupérer le gestionnaire d'entité. C'est lui qui va s'occuper des interactions avec la base
       $em = $this->getDoctrine()->getManager();
-      //J'ajoute l'object $contact avec les informations comme objet à sauvegarder.
+      //On ajoute l'objet $contact avec les informations comme objet à sauvegarder.
       $em->persist($contact);
-      //Je lance l'action à faire sur la base, ici la sauvegarde
+      //On lance l'action à faire sur la base, ici la sauvegarde
       $em->flush();
 
-      //Retourne une vue basique. Juste afficher quelque chose. Si vous avez pas créé ce fichier, faites-le :)
+      //Retourne une vue basique. Juste pour afficher quelque chose. Si vous n'avez pas créé ce fichier, faites-le :)
       return $this->render('SimplonReunionPlaygroundBundle:Default:insert.html.twig');
     }
 }
 ``` 
-Comment ça marche : 
+Comment ça marche tout ça : 
 * On créé notre entité
-* On y insère des valeurs par les méthodes prévues à cet effet, 
+* On y insère des valeurs grâce aux méthodes prévues à cet effet, 
 * On récupère le gestionnaire d'entité
 * On ajoute l'entité au gestionnaire pour la sauvegarde
 * Et on lance explicitement la sauvegarde en base
 
-Pour faire fonctionner il suffit d'aller à l'url /insert puis de regarder avec phpmyadmin si dans la base de données, la table *contact* possède des enregistrement. Ça doit être le cas.
+Pour faire fonctionner, il suffit d'aller à l'url /insert puis de regarder avec phpmyadmin si dans la base de données, la table *contact* possède des enregistrement. Ça doit être le cas.
 
-C'est bien beau tout ça mais les informations sont rentrées en "dur", c'est écrit dans le code. Il faudrait un moyen plus dynamique... D'où les formulaires
+C'est bien beau tout ça mais les informations sont rentrées en "dur", c'est écrit dans le code du controller. Il faudrait un moyen plus dynamique... D'où les formulaires.
 
 # Le formulaire
 
 Symfony possède un système de formulaire qui, dans la majorité des cas, vous simplifie le boulot. 
 
-Il y a plusieurs méthodes de travailler avec les formulaires et symfony. Nous allons opter pour la méthode où on  créé un type de formulaire dans un fichier à part. Cela permet de réutiliser un formulaire dans plusieurs actions.
+Il y a plusieurs méthodes pour travailler avec les formulaires et Symfony. Nous allons opter pour la méthode où on  créé un type de formulaire dans un fichier à part. Cela permet de réutiliser un formulaire dans plusieurs actions.
 
 Pour créer ce fichier vous avez aussi une ligne de commande ! Celle-ci prends en paramètre le nom de l'entité sur laquelle le formulaire devra se baser pour créer ses champs (input, select, etc.). Ce nom est composé du nom du bundle et du nom de l'entité :
 ```
 bin/console doctrine:generate:form SimplonReunionPlaygroundBundle:Contact
 ```
-> Rappelez-vous, dans mon cas, le bundle s'appelle *SimplonReunionPlaygroundBundle* et l'entité *Contact*
+> Rappelez-vous, dans ce cas ci, le bundle s'appelle *SimplonReunionPlaygroundBundle* et l'entité *Contact*
 
-Cette commande a créé un fichier qui se trouve à *SimplonReunion/PlaygroundBundle/Form/ContactType.php*. Comme on est curieux on regarde ce qu'il y a à l'intérieur de ce fichier : 
+Cette commande a créé un fichier qui se trouve à *SimplonReunion/PlaygroundBundle/Form/ContactType.php*. Comme toujours on est curieux et on regarde ce qu'il y a à l'intérieur de ce fichier : 
 
 ```php
 //src/SimplonReunion/PlaygroundBundle/Form/ContactType.php
@@ -400,11 +401,11 @@ class ContactType extends AbstractType
     }
 }
 ```
-Ce qu'il faut remarquer ici c'est la fonction ```buildForm```. C'est à partir de cette méthode, que le système de formulaire de symfony se base pour afficher le formulaire dans la vue (avec Twig) et récupérer les informations postées en faisant le lien avec l'entité. Si c'est pas clair ça le deviendra bientôt.
+Ce qu'il faut remarquer ici c'est la fonction ```buildForm```. C'est à partir de cette méthode, que le système de formulaire de Symfony se base pour afficher le formulaire dans la vue (avec Twig), récupére les informations postées et fait le lien avec l'entité. Si c'est pas clair ça le deviendra bientôt.
 
-## Insérer en base par le formulaire
+## Insérer un contact en base par le formulaire
 
-Le formulaire est près mais il faut le créer explicitement. C'est le controller qui va s'occuper de ça. On modifie notre action ```insertAction``` : 
+Le formulaire est presque près, il faut le créer explicitement. C'est le controller qui va s'occuper de ça. On modifie notre action ```insertAction``` : 
 
 ```php
 namespace SimplonReunion\PlaygroundBundle\Controller;
@@ -424,13 +425,13 @@ class DefaultController extends Controller
       //l'entité Contact
       $contact = new Contact();
 
-      //créer le formulaire à partir ContactType en faisant un lien avec l'entité Contact
+      //créer le formulaire à partir ContactType et fait un lien avec l'entité Contact
       $contactForm = $this->createForm(ContactType::class,$contact);
 
       //Récupère les données soumises par le formulaire et l'insère dans l'entité Contact
       $contactForm->handleRequest($request);
 
-      //Enregistrer le formulaire uniquement quand celui a été soumis et qu'il est valide
+      //Enregistrer le formulaire uniquement quand celui-ci a été soumis et qu'il est valide
       if ($contactForm->isSubmitted() && $contactForm->isValid()) {
         $em = $this->getDoctrine()->getManager();
         $em->persist($contact);
@@ -438,14 +439,14 @@ class DefaultController extends Controller
       }
 
       return $this->render('SimplonReunionPlaygroundBundle:Default:insert.html.twig', array(
-        //transforme le formulaire pour être utilisable par Twig dans la vue
+        //transforme le formulaire pour être générable par Twig dans la vue
         'contactForm'=>$contactForm->createView()
       ));
     }
 }
 ```
 
-À présent on s'intéresse à la vue. En utilisant Twig nous allons afficher le formulaire. Pour ne pas partir de rien on va étendre la vue de base *base.html.twig* fourni par Symfony et on place le code du formulaire dans le block *body*. Ensuite on génère les balises HTML du formulaire.
+À présent on s'intéresse à la vue. En utilisant Twig nous allons afficher le formulaire. Pour ne pas partir de rien on va étendre la vue *base.html.twig* (elle se trouve dans *app/Resources/views*) fourni par Symfony.On place le code du formulaire dans le block *body*. Et enfin on génère les balises HTML du formulaire.
 
 ```twig
 {% extends 'base.html.twig' %}
@@ -461,9 +462,13 @@ class DefaultController extends Controller
 {% endblock %}
 ```
 
+Voilà maintenant on a système qui permet de sauvegarder les informations d'un formulaire de contact.
+
 # Aller plus loin
 
-Ce petit tuto n'est qu'une base et il faudra pas vous arrêter à là ! Vous pouvez choisir quel [type de wigdet](http://symfony.com/doc/current/book/forms.html#building-the-form) HTML utiliser pour quel champ exactement en modifiant des éléments dans le ```buildForm``` de *ContactType*.
+Ce petit tuto n'est qu'une base et il ne faudra pas vous s'arrêter à là ! 
+
+Sachez que vous pouvez choisir quel [type de wigdet](http://symfony.com/doc/current/book/forms.html#building-the-form) HTML utilisé et pour quel champ exactement en modifiant des éléments dans le ```buildForm``` de *ContactType*.
 
 Mettre en place une [validation](http://symfony.com/doc/current/book/forms.html#form-validation) sur les champs du formulaire.
 
