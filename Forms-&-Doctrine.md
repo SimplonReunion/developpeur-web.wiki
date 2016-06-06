@@ -361,7 +361,7 @@ bin/console doctrine:generate:form SimplonReunionPlaygroundBundle:Contact
 ```
 > Rappelez-vous, dans mon cas, le bundle s'appelle *SimplonReunionPlaygroundBundle* et l'entité *Contact*
 
-Cette a commande a créé un fichier qui se trouve à *SimplonReunion/PlaygroundBundle/Form/ContactType.php*. Comme on est curieux on regarde ce qu'il y a à l'intérieur de ce fichier : 
+Cette commande a créé un fichier qui se trouve à *SimplonReunion/PlaygroundBundle/Form/ContactType.php*. Comme on est curieux on regarde ce qu'il y a à l'intérieur de ce fichier : 
 
 ```php
 //src/SimplonReunion/PlaygroundBundle/Form/ContactType.php
@@ -404,7 +404,7 @@ Ce qu'il faut remarquer ici c'est la fonction ```buildForm```. C'est à partir d
 
 ## Insérer en base par le formulaire
 
-Le formulaire est près mais il faut le créé explicitement. C'est le controller qui va s'occuper de ça. On modifie notre action ```insertAction``` : 
+Le formulaire est près mais il faut le créer explicitement. C'est le controller qui va s'occuper de ça. On modifie notre action ```insertAction``` : 
 
 ```php
 namespace SimplonReunion\PlaygroundBundle\Controller;
@@ -421,15 +421,16 @@ class DefaultController extends Controller
      * @Route("/insert",name="playground_insert")
      */
     public function insertAction(Request $request){
+      //l'entité Contact
       $contact = new Contact();
 
-      //créer le formulaire à partir ContactType en se basant sur l'entité Contact
+      //créer le formulaire à partir ContactType en faisant un lien avec l'entité Contact
       $contactForm = $this->createForm(ContactType::class,$contact);
 
-      //Fait le lien entre les informations sousmises par le formulaire et l'entité Contact
+      //Récupère les données soumises par le formulaire et l'insère dans l'entité Contact
       $contactForm->handleRequest($request);
 
-      //Enregistrer le formulaire si celui a été soumis et s'il est valide
+      //Enregistrer le formulaire uniquement quand celui a été soumis et qu'il est valide
       if ($contactForm->isSubmitted() && $contactForm->isValid()) {
         $em = $this->getDoctrine()->getManager();
         $em->persist($contact);
@@ -438,8 +439,24 @@ class DefaultController extends Controller
 
       return $this->render('SimplonReunionPlaygroundBundle:Default:insert.html.twig', array(
         //transforme le formulaire pour être utilisable par Twig dans la vue
-        'contactFormXL'=>$contactForm->createView()
+        'contactForm'=>$contactForm->createView()
       ));
     }
 }
+```
+
+À présent on s'intéresse à la vue. En utilisant Twig nous allons afficher le formulaire. Pour ne pas partir de rien on va étendre la vue de base *base.html.twig* fourni par Symfony et on place le code du formulaire dans le block *body*. Ensuite on génère les balises HTML du formulaire.
+
+```twig
+{% extends 'base.html.twig' %}
+
+{% block body %}
+
+{# Afficher les balises du formulaire #}
+{{ form_start(contactForm) }}
+{{ form_widget(contactForm) }}
+<input type="submit" value="Insert">
+{{ form_end(contactForm) }}
+
+{% endblock %}
 ```
