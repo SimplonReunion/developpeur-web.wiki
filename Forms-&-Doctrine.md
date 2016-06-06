@@ -460,3 +460,11 @@ class DefaultController extends Controller
 
 {% endblock %}
 ```
+
+# Aller plus loin
+
+Ce petit tuto n'est qu'une base et il faudra pas vous arrêter à là ! Vous pouvez choisir quel [type de wigdet](http://symfony.com/doc/current/book/forms.html#building-the-form) HTML utiliser pour quel champ exactement en modifiant des éléments dans le ```buildForm``` de *ContactType*.
+
+Mettre en place une [validation](http://symfony.com/doc/current/book/forms.html#form-validation) sur les champs du formulaire.
+
+[Personnaliser l'affichage](http://symfony.com/doc/current/book/forms.html#form-theming) des champs du formulaire dans une vue et même inclure du [bootstrap](http://symfony.com/blog/new-in-symfony-2-6-bootstrap-form-theme)
