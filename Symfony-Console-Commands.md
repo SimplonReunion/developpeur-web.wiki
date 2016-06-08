@@ -2,7 +2,7 @@ Symfony vous propose des commandes pour générer du code ou faire des actions.
 
 ### Générer un bundle
 ```
-bin/console generate:controller
+bin/console generate:bundle
 ```
 
 ### Créer une base de données
