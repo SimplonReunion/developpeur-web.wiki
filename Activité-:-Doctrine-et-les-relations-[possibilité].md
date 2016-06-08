@@ -308,9 +308,251 @@ C'est pourquoi, lors de la construction de l'entité (lorsqu'on fait un ```new``
     }
 ```
 
-## Entité Equipe
+## Entité Match
 
+Il ne reste plus que l'entité *Match* à créer 
+
+```php
+<?php
+
+namespace SimplonReunion\PlaygroundBundle\Entity;
+
+use Doctrine\ORM\Mapping as ORM;
+
+/**
+ * Matchs
+ *
+ * @ORM\Table(name="matchs")
+ * @ORM\Entity(repositoryClass="SimplonReunion\PlaygroundBundle\Repository\MatchsRepository")
+ */
+class Matchs
+{
+    /**
+     * @var int
+     *
+     * @ORM\Column(name="id", type="integer")
+     * @ORM\Id
+     * @ORM\GeneratedValue(strategy="AUTO")
+     */
+    private $id;
+
+    /**
+     * @var string
+     *
+     * @ORM\Column(name="lieu", type="string", length=255)
+     */
+    private $lieu;
+
+    /**
+     * @ORM\ManyToMany(targetEntity="Equipe",mappedBy="matchs",cascade={"persist"})
+     */
+    private $equipes;
+
+
+    /**
+     * Get id
+     *
+     * @return int
+     */
+    public function getId()
+    {
+        return $this->id;
+    }
+
+    /**
+     * Set lieu
+     *
+     * @param string $lieu
+     *
+     * @return Matchs
+     */
+    public function setLieu($lieu)
+    {
+        $this->lieu = $lieu;
+
+        return $this;
+    }
+
+    /**
+     * Get lieu
+     *
+     * @return string
+     */
+    public function getLieu()
+    {
+        return $this->lieu;
+    }
+    /**
+     * Constructor
+     */
+    public function __construct()
+    {
+        $this->equipes = new \Doctrine\Common\Collections\ArrayCollection();
+    }
+
+    /**
+     * Add equipe
+     *
+     * @param \SimplonReunion\PlaygroundBundle\Entity\Equipe $equipe
+     *
+     * @return Matchs
+     */
+    public function addEquipe(\SimplonReunion\PlaygroundBundle\Entity\Equipe $equipe)
+    {
+        $this->equipes[] = $equipe;
+
+        return $this;
+    }
+
+    /**
+     * Remove equipe
+     *
+     * @param \SimplonReunion\PlaygroundBundle\Entity\Equipe $equipe
+     */
+    public function removeEquipe(\SimplonReunion\PlaygroundBundle\Entity\Equipe $equipe)
+    {
+        $this->equipes->removeElement($equipe);
+    }
+
+    /**
+     * Get equipes
+     *
+     * @return \Doctrine\Common\Collections\Collection
+     */
+    public function getEquipes()
+    {
+        return $this->equipes;
+    }
+}
+```
+
+Un match peut se faire en plusieurs équipes et les équipes peuvent faire plusieurs matchs. C'est donc une relation de plusieurs à plusieurs : *ManyToMany*.
+
+```php
+    /**
+     * @ORM\ManyToMany(targetEntity="Equipe",mappedBy="matchs",cascade={"persist"})
+     */
+    private $equipes;
+```
+
+Le match s'attends à avoir plusieurs équipes. On va encore retrouver un *ArrayCollection* initialiser dans le constructeur de notre entité.
+
+```php
+    /**
+     * Constructor
+     */
+    public function __construct()
+    {
+        $this->equipes = new \Doctrine\Common\Collections\ArrayCollection();
+    }
+```
+
+Nos entités sont créés. N'oubliez pas de mettre à jour le schéma de la base de données : 
+```
+bin/console doctrine:schema:update --force
+```
+
+Si vous avez un doute sur la validité des annotations de Doctrine vous pouvez utiliser la commande : 
+
+```
+bin/console doctrine:schema:validate
+```
 
 # Insérer dans la base
 
-Je crée un controller ```JeuController``` qui va gérer la création des 12 joueurs, 2 équipes et 1 match.
+On crée un controller ```JeuController``` qui va gérer la création des 12 joueurs, 2 équipes et 1 match. On va tout mettre dans la même action.
+
+```php
+<?php
+
+namespace SimplonReunion\PlaygroundBundle\Controller;
+
+use Symfony\Bundle\FrameworkBundle\Controller\Controller;
+use Sensio\Bundle\FrameworkExtraBundle\Configuration\Route;
+use SimplonReunion\PlaygroundBundle\Entity\Joueur;
+use SimplonReunion\PlaygroundBundle\Entity\Matchs;
+use SimplonReunion\PlaygroundBundle\Entity\Equipe;
+
+class JeuController extends Controller
+{
+    /**
+     * @Route("/jeu/massif")
+     */
+    public function massifAction()
+    {
+        $joueur1 = $this->creerJoueur('Fleury', 'Antoine', 5);
+        $joueur2 = $this->creerJoueur('ZUIDBERG', 'Chris', 7);
+        $joueur3 = $this->creerJoueur('HENNO', 'Hubert', 8);
+        $joueur4 = $this->creerJoueur('SIECKER', 'Julien', 15);
+        $joueur5 = $this->creerJoueur('LOMBARD', 'Vincent', 1);
+        $joueur6 = $this->creerJoueur('BOEL', 'Yves Alexandre', 3);
+
+        $joueur7 = $this->creerJoueur('FREDERIC', 'Malick', 2);
+        $joueur8 = $this->creerJoueur('JUHKAMI', 'Martti', 10);
+        $joueur9 = $this->creerJoueur('KOPRIVICA', 'Lazar', 9);
+        $joueur10 = $this->creerJoueur('NEVOT', 'Tanguy', 15);
+        $joueur11 = $this->creerJoueur('RAGONDET', 'Vincent', 1);
+        $joueur12 = $this->creerJoueur('AH-KONG', 'Rodney Ken', 3);
+
+        $equipe1 = new Equipe();
+        $equipe1->setNom('Tour Volley-Ball');
+
+        $equipe2 = new Equipe();
+        $equipe2->setNom('Rennes Volley-Ball');
+
+        $equipe1->addJoueur($joueur1)
+        ->addJoueur($joueur2)
+        ->addJoueur($joueur3)
+        ->addJoueur($joueur4)
+        ->addJoueur($joueur5)
+        ->addJoueur($joueur6)
+        ;
+
+        $equipe2->addJoueur($joueur7)
+        ->addJoueur($joueur8)
+        ->addJoueur($joueur9)
+        ->addJoueur($joueur10)
+        ->addJoueur($joueur11)
+        ->addJoueur($joueur12)
+        ;
+
+        $match = new Matchs();
+        $match->setLieu('Paris');
+        $match->addEquipe($equipe1)
+        ->addEquipe($equipe2);
+
+        $em = $this->getDoctrine()->getManager();
+        //On peut persist uniquement match car dans mes relations on a explicitement
+        //demandé que les persist soient fait en cascade
+        //Donc quand on persist un Match, comme c'est en cascade, ça va aussi persist Equipe
+        //et Joueur
+        $em->persist($match);
+        $em->flush();
+
+        return $this->render('SimplonReunionPlaygroundBundle:Jeu:massif.html.twig', array(
+            // ...
+        ));
+    }
+
+    /**
+     * Créer un joueur.
+     *
+     * @param string $nom
+     * @param string $prenom
+     * @param string $numeroJoueur
+     *
+     * @return Joueur
+     */
+    protected function creerJoueur($nom, $prenom, $numeroJoueur)
+    {
+        $joueur = new Joueur();
+        $joueur->setNom($nom)
+               ->setPrenom($prenom)
+               ->setNumeroJoueur($numeroJoueur)
+      ;
+
+        return $joueur;
+    }
+}
+
+```
