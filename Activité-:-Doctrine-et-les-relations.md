@@ -10,6 +10,15 @@ Une fois ces liens créés c'est le moteur de la base de données qui va gérer 
 
 En MySQL c'est un système avec [clé primaire/clé étrangère](https://openclassrooms.com/courses/administrez-vos-bases-de-donnees-avec-mysql/cles-primaires-et-etrangeres) qui gère ça.
 
+Thèmes abordés :
+* Créer une entité pour Doctrine
+* Comprendre les annotations de Doctrine ORM qui permettent à Doctrine de faire le lien avec la base de données
+* Créer et mettre à jour le schéma de la base de données selon les annotations Doctrine ORM
+* Mettre en place les relations entre les entités en utilisant les annotations Doctrine ORM
+* Comprendre l'utilisation des relations *OneToMany, ManyToOne, OneToOne, ManyToMany*
+* Faire le lien entre les entités selon les relations définit
+* Utiliser l'*entity manager* de Doctrine pour *persist* (sauvegarder) plusieurs entités d'un coup
+
 # Doctrine et les relations entre entités
 
 Doctrine étant bien fait il permet de mettre en place des [relations](http://symfony.com/doc/current/book/doctrine.html#relationship-mapping-metadata) entre les entités.
