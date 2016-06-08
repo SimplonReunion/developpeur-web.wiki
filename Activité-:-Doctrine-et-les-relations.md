@@ -34,7 +34,7 @@ Créer les entités Doctrines suivantes *Equipes, Joueurs, Matchs* et leurs rela
 * 1 joueur ne peut faire parti que d'une seule équipe
 * 1 match se joue entre 2 équipes
 
-> Pour débuter on estimera que la dernière règle peut être assimilée à une relation d'*un à plusieurs*
+> Pour débuter on estimera que la dernière règle peut être assimilée à une relation d'*un à plusieurs* même si c'est en réalité c'est une relation de *plusieurs à plusieurs*
 
 Quand vous avez terminé de créer les entités et mis à jour le schéma de votre base, vérifier sa validité grâce à la commande : 
 ```
