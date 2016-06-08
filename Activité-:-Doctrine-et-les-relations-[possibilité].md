@@ -284,12 +284,33 @@ class Equipe
 }
 ```
 
-De même, on sait que la relation qui lie *Equipe* à *Joueur* est de type *OneToMany*. *Une* équipe peut avoir plusieurs *Joueur*.
+De même, on sait que la relation qui lie *Equipe* à *Joueur* est de type *OneToMany*. *Une* équipe peut avoir plusieurs *Joueur*, d'où l'annotation sur la propriété ```joueurs```
+
+
+```php
+     /**
+     * @ORM\OneToMany(targetEntity="Joueur", mappedBy="equipe")
+     */
+    private $joueurs;
+```
+
+Comme l'équipe peut avoir plusieurs joueurs vous vous doutez bien que ```joueurs``` ressemble plus à un tableau. J'écris "ressemble" car plus exactement c'est ```joueurs``` et de type *ArrayCollection*. Retenez juste que c'est un tableau amélioré pour Doctrine.
+
+C'est pourquoi, lors de la construction de l'entité (lorsqu'on fait un ```new```) il le faut définir explicitement. Dans le constructeur de *Equipe* on ajoute : 
+
+```php
+    /**
+     * Constructor
+     */
+    public function __construct()
+    {
+        $this->joueurs = new \Doctrine\Common\Collections\ArrayCollection();
+    }
+```
+
+## Entité Equipe
+
 
 # Insérer dans la base
 
 Je crée un controller ```JeuController``` qui va gérer la création des 12 joueurs, 2 équipes et 1 match.
-
-```php
-
-```
