@@ -1,5 +1,7 @@
 Symfony vous propose des commandes pour générer du code ou faire des actions.
 
+> Certains d'entre vous devront faire précéder les commandes par le mot ```php```
+
 ### Générer un bundle
 ```
 bin/console generate:bundle
@@ -40,4 +42,9 @@ bin/console doctrine:schema:validate
 ### Générer un controller 
 ```
 bin/console generate:controller
+```
+
+### Vider le cache
+```
+bin/console cache:clear
 ```
