@@ -4,11 +4,11 @@
 
 # Une des solutions
 
-Tout d'abord je crée les entités *Equipe*,*Joueur* et *Match* et leurs relations.
+Tout d'abord on crée les entités *Equipe*,*Joueur* et *Match* et leurs relations.
 
 ## Entité Joueur
 
-Tout d'abord on crée l'entité *Joueur*
+On commence par l'entité *Joueur* :
 ```php
 <?php
 //src/SimplonReunion/Playground/Entity
@@ -153,9 +153,9 @@ class Joueur
 }
 ```
 
-On sait que l'on doit avoir une relation entre *Joueur* et *Equipe* de type *ManyToOne*. *Plusieurs* joueurs font parti que d'*une* seule équipe. 
+On sait que l'on doit avoir une relation entre *Joueur* et *Equipe* de type *ManyToOne*. *Plusieurs* joueurs font parti que d'*une* seule équipe et une équipe peut avoir un ou plusieurs joueurs. 
 
-Pour que Doctrine crée cette relation il faut le lui dire. d'où l'utilisation de l'annotation au-dessus de la propriété ```$equipe``` : 
+Pour que Doctrine crée cette relation il faut le lui dire, d'où l'utilisation de l'annotation au-dessus de la propriété ```$equipe``` : 
 
 ```php
     /**
@@ -294,9 +294,9 @@ De même, on sait que la relation qui lie *Equipe* à *Joueur* est de type *OneT
     private $joueurs;
 ```
 
-Comme l'équipe peut avoir plusieurs joueurs vous vous doutez bien que ```joueurs``` ressemble plus à un tableau. J'écris "ressemble" car plus exactement c'est ```joueurs``` et de type *ArrayCollection*. Retenez juste que c'est un tableau amélioré pour Doctrine.
+Comme l'équipe peut avoir plusieurs joueurs vous vous doutez bien que ```joueurs``` ressemble plus à un tableau. J'écris "ressemble" car plus exactement c'est plutôt un *ArrayCollection*. Retenez juste que c'est un tableau amélioré pour Doctrine.
 
-C'est pourquoi, lors de la construction de l'entité (lorsqu'on fait un ```new```) il le faut définir explicitement. Dans le constructeur de *Equipe* on ajoute : 
+Par conséquent, lors de la construction de l'entité (lorsqu'on fait un ```new```) il le faut définir explicitement. Dans le constructeur de *Equipe* on ajoutera donc : 
 
 ```php
     /**
@@ -556,3 +556,34 @@ class JeuController extends Controller
 }
 
 ```
+
+Comme vous avez pu le remarquer, on ne fait qu'un seul persist ```$em->persist($match);``` c'est parce que sur mes relation j'ai défini des ```persist``` en cascade.
+
+```php
+    //Equipe
+    //...
+    /**
+     * @ORM\OneToMany(targetEntity="Joueur", mappedBy="equipe",cascade={"persist"})
+     */
+    private $joueurs;
+    //...
+```
+
+```php
+    //Match
+    //...
+    /**
+     * @ORM\ManyToMany(targetEntity="Equipe",mappedBy="matchs",cascade={"persist"})
+     */
+    private $equipes;
+    //...
+```
+
+
+# Aller plus loin
+
+La relation entre ```Joueur``` et ```Equipe``` est une relation bi-directionnelle. À partir d'```Equipe``` on peut accéder aux ```Joueur``` (grâce à la propriété ```joueurs```) et à partir de ```Joueur``` on peut accéder à ```Equipe``` (grâce à la propriété ```equipe```). 
+
+Par contre, la relation entre ```Match``` et ```Equipe``` est unidirectionnel. Depuis ```Match``` on peut accéder aux ```Equipe``` mais pas l'inverse.
+
+Vous pouvez tout à fait la rendre bidirectionnelle.
