@@ -204,9 +204,6 @@ class Equipe
      */
     private $joueurs;
 
-
-    private $matchs;
-
     /**
      * Get id
      *
