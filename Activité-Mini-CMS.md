@@ -33,5 +33,7 @@ N'hésitez pas à mettre en place des fonctionnalités que vous estimez nécessa
 # Ressources
 
 La [sécurité](http://symfony.com/doc/current/book/security.html) avec Symfony
+
 Interface de connexion rapide avec [FOSUserBundle](http://symfony.com/doc/current/bundles/FOSUserBundle/index.html)
+
 [Liste de super bundles Symfony](https://github.com/sitepoint/awesome-symfony)
