@@ -9,26 +9,29 @@ Le FTP comporte beaucoup d'inconvénients :
 
 Si vous avez un serveur privé (Cloud, VPS, serveur dédié, etc.) vous serez un peu plus libre et vous pourrez utiliser git. 
 
+Dans les deux cas, il ne faut pas oublier d'envoyer la base de données de votre application.
 
 # Serveur privé
 
 ## Se connecter
 
-On va utiliser cette méthode. Je vous ai envoyé des informations de connexions qui vous permettent de vous connecter à distance au serveur de production en utilisant la console et la commande SSH.
+Comme nous avons un VPS, on va utiliser git pour envoyer les fichiers vers le serveur. 
 
-Ouvrez une console puis tapez la commande suivante en remplaçant les variables par les valeurs se trouvant dans l'email.
+Je vous ai envoyé des informations de connexions qui vous permettent de vous connecter à distance au serveur de production en utilisant la console et la commande [SSH](https://doc.ubuntu-fr.org/ssh).
+
+Ouvrez une console puis tapez la commande suivante en remplaçant les variables (*identifiant* et *adresse_ip*) par les valeurs se trouvant dans l'email.
 
 ```
 ssh identifiant@adresse_ip
 ```
 
-Tapez le mot de passe fournit. 
+Ensuite, vous devez tapez le mot de passe (qui est aussi fourni). 
 
-> Sous Ubuntu, si vous avez pas modifier les configurations de votre terminal vous pouvez coller le mot de passe , après l'avoir copié bien sûr, en faisaint CTRL+MAJ+V
+> Sous Ubuntu, si vous n'avez pas modifié les configurations de votre terminal, vous pouvez coller le mot de passe, après l'avoir copié bien sûr, en faisaint CTRL+MAJ+V.
 
 ## Copier son code avec Git
 
-Une fois connecté, vous devez cloner votre repo dans le dossier *www/*
+Une fois connecté au serveur, vous devez cloner votre repo dans le dossier *www/*
 
 ```
 git clone mon_repo www
@@ -41,12 +44,41 @@ git clone mon_repo www
 Vos fichiers se trouvent sur le serveur. Vous allez devoir gérer les droits d'accès sur les dossiers *cache* pour permettre à symfony de créer, modifier, supprimer ses fichiers *cache*.
 
 ```
-sudo setfacl -R -m u:www-data:rwX www/app/cache www/app/logs
+sudo setfacl -R -m u:www-data:rwX www/var/cache www/var/logs
 ```
 ```
-sudo setfacl -dR -m u:www-data:rwX www/app/cache www/app/logs
+sudo setfacl -dR -m u:www-data:rwX www/var/cache www/var/logs
 ```
 
 ## Installer les vendors
 
-Sur l'hébergement *composer* est disponible.
+Vous avez de la chance, sur l'hébergement *composer* est disponible. Vous allez l'utiliser pour installer les *vendors*. 
+
+```
+cd www
+composer install --no-dev --optimize-autoloader
+```
+
+## Installer la base de données
+
+Après avoir exécuté la commande précédente, il vous sera demandé de fournir les informations pour se connecter à base de données. Encore une fois vous pouvez les retrouver dans l'email que je vous ai envoyé. 
+
+> Laissez *database_host* et *database_port* vident
+
+Il ne vous reste plus qu'à créer le schéma de la base de données à partir de vos entités. 
+
+```
+php bin/console doctrine:schema:create
+```
+Pour finir, vous devez vider le cache : 
+```
+php app/console cache:clear --env=prod --no-debug
+```
+
+Vous pouvez maintenant accéder à votre application : http://nom_de_app.simplonreunion.co
+
+# Ressources 
+
+[Déployer Symfony](http://symfony.com/doc/current/cookbook/deployment/tools.html)
+
+[Déployer symfony sur un serveur Ubuntu](https://www.digitalocean.com/community/tutorials/how-to-deploy-a-symfony-application-to-production-on-ubuntu-14-04)
