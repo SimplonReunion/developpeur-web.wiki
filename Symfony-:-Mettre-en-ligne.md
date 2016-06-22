@@ -83,6 +83,8 @@ Vous pouvez maintenant accéder à votre application : http://nom_de_app.simplon
 
 Si vous devez travailler sur des projets qui ne doivent pas être public, vous devriez peut être utilisé un repo Github privé (payant), ou un repo Gitbucket (gratuit pour 5 utilisateurs) ou installer un serveur git sur le serveur privé (gratuit et no-limit). 
 
+Gardez à l'esprit que les noms des répertoires sont propres à ce serveur et que l'environnement (php, serveur web, base de données, composer, etc.) a été déjà installé pour vous et peut changer d'un serveur à l'autre. 
+
 # Ressources 
 
 [Déployer Symfony](http://symfony.com/doc/current/cookbook/deployment/tools.html)
