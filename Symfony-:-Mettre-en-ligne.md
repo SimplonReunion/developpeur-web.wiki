@@ -11,6 +11,8 @@ Si vous avez un serveur privé (Cloud, VPS, serveur dédié, etc.) vous serez un
 
 Dans les deux cas, il ne faut pas oublier d'envoyer la base de données de votre application.
 
+Nous allons voir ici le cas d'un serveur privé.
+
 # Serveur privé
 
 ## Se connecter
