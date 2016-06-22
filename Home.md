@@ -21,6 +21,7 @@ Wiki pour le cursus développeur web.
 * [Symfony : Les services](https://github.com/SimplonReunion/developpeur-web/wiki/Symfony-:-Les-services)
 * [Symfony Console Commands](https://github.com/SimplonReunion/developpeur-web/wiki/Symfony-Console-Commands)
 * [Exo Repository](https://github.com/SimplonReunion/exo-repo-playground)
+* [Symfony : Mettre en ligne](https://github.com/SimplonReunion/developpeur-web/wiki/Symfony-:-Mettre-en-ligne)
 
 # UML
 * [UML par l'exemple](https://github.com/SimplonReunion/developpeur-web/wiki/UML-par-l'exemple)
