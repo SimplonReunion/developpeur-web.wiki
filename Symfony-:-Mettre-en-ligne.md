@@ -79,6 +79,10 @@ php app/console cache:clear --env=prod --no-debug
 
 Vous pouvez maintenant accéder à votre application : http://nom_de_app.simplonreunion.co
 
+# Aller plus loin
+
+Si vous devez travailler sur des projets qui ne doivent pas être public, vous devriez peut être utilisé un repo Github privé (payant), ou un repo Gitbucket (gratuit pour 5 utilisateurs) ou installer un serveur git sur le serveur privé (gratuit et no-limit). 
+
 # Ressources 
 
 [Déployer Symfony](http://symfony.com/doc/current/cookbook/deployment/tools.html)
