@@ -58,7 +58,8 @@ Vous avez de la chance, sur l'hébergement *composer* est disponible. Vous allez
 
 ```
 cd www
-export SYMFONY_ENV=prod avant composer install --no-dev --optimize-autoloader
+export SYMFONY_ENV=prod 
+install --no-dev --optimize-autoloader
 ```
 
 ## Installer la base de données
