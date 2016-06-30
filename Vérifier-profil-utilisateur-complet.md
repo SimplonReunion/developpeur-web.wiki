@@ -63,3 +63,72 @@ class UserRegisterListener implements EventSubscriberInterface
 
 Le point important ici est le tableau que retourne la méthode ```getSubscribedEvents```. C'est en se basant sur le tableau qui est retourné que symfony saura quel événement est écouté et quel méthode sera appelé.
 
+Mais pour que symfony connaisse vraiment que cette classe est un *listener*, il faut la définir en tant que service :
+
+```
+# src/UserBundle/Resources/config/services.yml
+services:
+    don.user_register_listener:
+        class: UserBundle\Listener\UserRegisterListener
+        arguments: ["@router","@security.token_storage"]
+        tags:
+            - { name: kernel.event_subscriber}
+```
+
+Nous passons 2 services à notre *listener* : *router* et *security.token_storage*. Le premier nous aidera à rediriger la requête la l'url de complétion de profil et le deuxième permettra de récupérer l'utilisateur connecté afin de vérifier si le profil est complet.
+
+Nous allons maintenant écrire la méthode qui va faire le travail : 
+```php
+    /**
+     * Check if the user Completed the registration
+     * 
+     * @param FilterControllerEvent $event
+     * @return type
+     */
+    public function checkUserProfileComplet(FilterControllerEvent $event)
+    { 
+        //Fait la vérification que pour les requêtes principales, pas pour les requêtes secondaires.
+        if (!$event->isMasterRequest()) {
+            return;
+        }
+        
+        //vérifie si la route est exempte de vérification
+        if (!$this->authorizeRoute($event->getRequest())) {
+            //On vérifie si l'utilisateur existe
+            if ($this->authenticatedUser !== null && is_object($this->authenticatedUser)) {
+                //On vérifie si l'utilisateur connecté en tant que Particulier a un profil incomplet
+                if (in_array('ROLE_PARTICULIER', $this->authenticatedUser->getRoles()) && $this->authenticatedUser->getParticulier() === null) {
+                    //on redirige l'utilisateur vers la page pour compléter son profil
+                    $redirectUrl = $this->router->generate('particulier_register');
+                    $event->setController(function() use ($redirectUrl) {
+                        return new RedirectResponse($redirectUrl);
+                    });
+                }
+            }
+        }
+    }
+
+    /**
+     * On vérifie si la route appelé est exempte de vérification
+     * 
+     * @param Request $request
+     * @return boolean true is route is authorized false otherwise
+     */
+    private function authorizeRoute(Request $request)
+    {
+
+        $path = $request->getPathInfo();
+        $routeName = $request->get('_route');
+
+        //On exempte de la vérification les routes: profiler, particulier_register, logout
+        if (preg_match("/^\/_profiler/", $path) ||
+            preg_match("/^\/_wdt/", $path) ||
+            $routeName == "particulier_register" ||
+            $routeName == "fos_user_security_logout"
+        ) {
+            return true;
+        }
+
+        return false;
+    }
+```
