@@ -112,7 +112,7 @@ Nous allons maintenant écrire la méthode qui va faire le travail :
      * On vérifie si la route appelé est exempte de vérification
      * 
      * @param Request $request
-     * @return boolean true is route is authorized false otherwise
+     * @return boolean true si la route est autorisée false dans le cas contraire
      */
     private function authorizeRoute(Request $request)
     {
