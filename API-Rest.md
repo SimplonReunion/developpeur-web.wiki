@@ -18,3 +18,8 @@ Une fois fois inscrit sur apigee, vous devez, grâce à l'api twitter :
 * Prenez le premier de la liste précédente et récupérer les informations concernant cet utilisateur (nom, lieu, description, etc.)
 
 Testez 2 autres api de votre choix.
+
+# Ressources
+
+[Learn REST: A RESTful Tutorial](http://www.restapitutorial.com)
+[La théorie REST, RESTful et HATEOAS](https://zestedesavoir.com/tutoriels/299/la-theorie-rest-restful-et-hateoas/)
