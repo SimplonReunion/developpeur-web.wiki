@@ -132,3 +132,18 @@ Nous allons maintenant écrire la méthode qui va faire le travail :
         return false;
     }
 ```
+
+Bien que tout soit dit dans les commentaires plus haut, Nous allons revenir sur quelques points.
+
+Nous remarquons ```checkUserProfileComplet``` reçoit un objet ```$event``` en paramètre. En effet, après que Symfony ait déterminé la méthode a appelé il va lui passer un objet (de type ```FilterControllerEvent```) qui contient des informations qui nous sont utiles. Il nous permet de récupérer la requête, vérifier si la requête est une requête principale et rediriger vers l'URL qui permet compléter le profil.
+
+Nous n'allons pas rediriger toutes l'URL. En effet, nous éviterons de rediriger le lien de déconnexion, celui qui permet de modifier son profil la méthode ou le *profiler*, par exemple.
+
+Pour faire cette vérification, nous appellerons la méthode ```authorizeRoute```. Cette dernière a été écrite afin de tester l'URL ou la route pour vérifier si on doit faire la vérification pour l'utilisateur ou pas.
+
+Pour finir, pour l'activité l'utilisateur peut avoir comme rôle soit ROLE_PARTICULIER ou soit ROLE_ASSOCIATION. Ce que nous avons fait ici, ce n'est que pour la partie Particulier. Je vous laisse faire la partie Association.
+
+# Aller plus loin
+
+* [The Workflow of a Request in Symfony](http://symfony.com/doc/current/components/http_kernel/introduction.html)
+* [How to Create Event Listeners and Subscribers](http://symfony.com/doc/current/cookbook/event_dispatcher/event_listener.html)
