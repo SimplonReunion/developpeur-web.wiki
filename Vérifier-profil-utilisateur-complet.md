@@ -1,6 +1,6 @@
-Pour l'[activité partage](https://github.com/SimplonReunion/developpeur-web/wiki/Activité-PHP-:-Partage), vous avez, pour certains eu besoins de vérifier si un utilisateur (particulier ou association) avait rempli complètement son profil avant de pouvoir utiliser l'application.
+Pour l'[activité partage](https://github.com/SimplonReunion/developpeur-web/wiki/Activité-PHP-:-Partage), vous avez, pour certains, eu besoins de vérifier si un utilisateur (particulier ou association) avait rempli complètement son profil avant de pouvoir utiliser l'application.
 
-Pour faire ça, nous pouvons mettre en place un système qui se base sur les événements symfony. En effet, durant le processus de traitement d'une requête, symfony, déclenche des [événements] à différentes étapes. Par exemple, un événement est déclenché lorsque l'application reçoit une requête ou un autre avant que symfony appelle le bon contrôleur...
+Pour faire ça, nous pouvons mettre en place un système qui se base sur les événements symfony. En effet, durant le processus de traitement d'une requête, symfony, déclenche des événements à différentes étapes. Par exemple, un événement est déclenché lorsque l'application reçoit une requête ou un autre avant que symfony appelle le bon contrôleur...
 
 Pour faire ce que nous voulons, nous allons "écouter" l'événement ```kernel.controller```. Cet événement est appelé juste avant que le controller qui a été déterminé par la requête soit appelé.
 
@@ -61,9 +61,9 @@ class UserRegisterListener implements EventSubscriberInterface
 }
 ```
 
-Le point important ici est le tableau que retourne la méthode ```getSubscribedEvents```. C'est en se basant sur le tableau qui est retourné que symfony saura quel événement est écouté et quel méthode sera appelé.
+Le point important ici est le tableau retourné par la méthode ```getSubscribedEvents```. C'est en se basant sur le tableau que symfony saura quel événement est écouté et quelle méthode sera appelée.
 
-Mais pour que symfony connaisse vraiment que cette classe est un *listener*, il faut la définir en tant que service :
+Mais pour que symfony connaisse vraiment que cette classe est un *listener*, il faut la définir en tant que service et le "*tagguer*" en tant que *subscriber* (souscripteur) :
 
 ```
 # src/UserBundle/Resources/config/services.yml
@@ -75,12 +75,12 @@ services:
             - { name: kernel.event_subscriber}
 ```
 
-Nous passons 2 services à notre *listener* : *router* et *security.token_storage*. Le premier nous aidera à rediriger la requête la l'url de complétion de profil et le deuxième permettra de récupérer l'utilisateur connecté afin de vérifier si le profil est complet.
+Nous passons 2 services à notre *listener* : *router* et *security.token_storage*. Le premier nous aidera à rediriger la requête vers l'url de complétion de profil et le deuxième permettra la récupération de l'utilisateur connecté afin de vérifier si le profil est complet.
 
 Nous allons maintenant écrire la méthode qui va faire le travail : 
 ```php
     /**
-     * Check if the user Completed the registration
+     * Vérifie si le profil de l'utilisateur est complet
      * 
      * @param FilterControllerEvent $event
      * @return type
@@ -98,7 +98,7 @@ Nous allons maintenant écrire la méthode qui va faire le travail :
             if ($this->authenticatedUser !== null && is_object($this->authenticatedUser)) {
                 //On vérifie si l'utilisateur connecté en tant que Particulier a un profil incomplet
                 if (in_array('ROLE_PARTICULIER', $this->authenticatedUser->getRoles()) && $this->authenticatedUser->getParticulier() === null) {
-                    //on redirige l'utilisateur vers la page pour compléter son profil
+                    //on redirige l'utilisateur vers la page où il va compléter son profil
                     $redirectUrl = $this->router->generate('particulier_register');
                     $event->setController(function() use ($redirectUrl) {
                         return new RedirectResponse($redirectUrl);
@@ -109,7 +109,7 @@ Nous allons maintenant écrire la méthode qui va faire le travail :
     }
 
     /**
-     * On vérifie si la route appelé est exempte de vérification
+     * On vérifie si la route appelée est exempte de vérification
      * 
      * @param Request $request
      * @return boolean true si la route est autorisée false dans le cas contraire
@@ -135,13 +135,13 @@ Nous allons maintenant écrire la méthode qui va faire le travail :
 
 Bien que tout soit dit dans les commentaires plus haut, Nous allons revenir sur quelques points.
 
-Nous remarquons ```checkUserProfileComplet``` reçoit un objet ```$event``` en paramètre. En effet, après que Symfony ait déterminé la méthode a appelé il va lui passer un objet (de type ```FilterControllerEvent```) qui contient des informations qui nous sont utiles. Il nous permet de récupérer la requête, vérifier si la requête est une requête principale et rediriger vers l'URL qui permet compléter le profil.
+Nous remarquons ```checkUserProfileComplet``` reçoit un objet ```$event``` en paramètre. En effet, après que Symfony ait déterminé la méthode a appelé, il va lui passer un objet (de type ```FilterControllerEvent```) qui contient des informations qui nous sont utiles. Cet objet nous permettra de récupérer la requête, vérifier si la requête est une requête principale et rediriger vers l'URL qui permet de compléter le profil.
 
-Nous n'allons pas rediriger toutes l'URL. En effet, nous éviterons de rediriger le lien de déconnexion, celui qui permet de modifier son profil la méthode ou le *profiler*, par exemple.
+Nous n'allons pas rediriger toutes les requêtes. En effet, nous éviterons de rediriger le lien de déconnexion, celui qui permet de modifier son profil la méthode ou le *profiler*, par exemple.
 
-Pour faire cette vérification, nous appellerons la méthode ```authorizeRoute```. Cette dernière a été écrite afin de tester l'URL ou la route pour vérifier si on doit faire la vérification pour l'utilisateur ou pas.
+Pour faire cette vérification, nous appellerons la méthode ```authorizeRoute```. Cette dernière a été écrite afin de tester l'URL ou la route pour vérifier si on doit faire la vérification de l'utilisateur ou pas.
 
-Pour finir, pour l'activité l'utilisateur peut avoir comme rôle soit ROLE_PARTICULIER ou soit ROLE_ASSOCIATION. Ce que nous avons fait ici, ce n'est que pour la partie Particulier. Je vous laisse faire la partie Association.
+Pour finir, dans l'activité l'utilisateur, celui-ci peut avoir comme rôle soit ROLE_PARTICULIER ou soit ROLE_ASSOCIATION. Ce que nous avons fait ici, ce n'est que pour la partie Particulier. Je vous laisse faire la partie Association.
 
 # Aller plus loin
 
