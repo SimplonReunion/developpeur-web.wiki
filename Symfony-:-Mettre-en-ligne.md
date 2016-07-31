@@ -46,10 +46,10 @@ git clone mon_repo www
 Vos fichiers se trouvent sur le serveur. Vous allez devoir gérer les droits d'accès sur les dossiers *cache* pour permettre à symfony de créer, modifier, supprimer ses fichiers *cache*. Déplacer dans le répertoire de votre projet puis : 
 
 ```
-sudo setfacl -R -m u:www-data:rwX var/cache var/logs
+sudo setfacl -R -m u:www-data:rwX var/cache var/logs var/sessions
 ```
 ```
-sudo setfacl -dR -m u:www-data:rwX var/cache var/logs
+sudo setfacl -dR -m u:www-data:rwX var/cache var/logs var/sessions
 ```
 
 > Sur le serveur mis à votre disposition vous n'avez pas droit au *sudo* cependant la commande ```symfony_cache_permission``` va exécuter les 2 commandes précédentes.
