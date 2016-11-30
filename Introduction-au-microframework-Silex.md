@@ -9,13 +9,11 @@ A microframework provides the guts for building simple single-file apps. Silex a
 (définition: [Silex website](http://silex.sensiolabs.org/))
 
 # Objectif 
-Découvrir Silex et ses possibilités
+Découvrir Silex et ses possibilités.
 
 # Activités
 
-[Installer Silex](http://silex.sensiolabs.org/download)
-
-Explorer [les usages](http://silex.sensiolabs.org/doc/master/usage.html) du microframework.
+[Installer Silex](http://silex.sensiolabs.org/download) et Explorer [les usages](http://silex.sensiolabs.org/doc/master/usage.html) du microframework.
 
 ## Page simple
 
