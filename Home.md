@@ -9,6 +9,7 @@ Wiki pour le cursus développeur web.
 * [MVC](https://github.com/SimplonReunion/developpeur-web/wiki/MVC)
 * [Composer](https://github.com/SimplonReunion/developpeur-web/wiki/Composer)
 * [Activité POO : Les Helpers](https://github.com/SimplonReunion/developpeur-web/wiki/Activit%C3%A9-POO-:-Les-Helpers)
+* [Challenge Poo : Combat Game](https://github.com/SimplonReunion/developpeur-web/wiki/Challenge-POO-:-Combat-Game)
 * [PHPUnit](https://github.com/SimplonReunion/developpeur-web/wiki/PHPUnit)
 
 # Symfony 
