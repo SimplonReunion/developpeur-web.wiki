@@ -6,7 +6,7 @@ Créer un jeu de rôles sous forme de texte :
 * La vie du héros augmente de 50 quand il prend le bonus *"vie supplémentaire"*
 * Le héros fait 15 de dégâts
 * Le héros peut obtenir une amure +20 en recevant le bonus *"Armure"*
-* L'armure du héros se soustrait à la puissance d'attaque de l'ennemi. Le total des dégâts qui seront reçus par le héros est la résultante de la différence entre l'armure et la puissance d'attaque du héros.
+* L'armure du héros se soustrait à la puissance d'attaque de l'ennemi. Le total des dégâts qui seront reçus par le héros est la résultante de la différence entre l'armure et la puissance d'attaque de l'ennemi.
 * Le héros perd de la vie à chaque fois qu'il se fait attaquer avec succès par un ennemi
 * Les ennemies peuvent attaquer le héros et lui faire des dégâts de valeurs différentes
 * Pour l'instant il y'a 3 types d'ennemies classer par la puissance des attaques : minion (dégâts 10), lieutenant minion(dégâts 30), chef minion (dégâts 100).
