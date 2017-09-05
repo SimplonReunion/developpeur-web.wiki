@@ -9,7 +9,7 @@ Créer un jeu de rôles sous forme de texte :
 * L'armure du héros se soustrait à la puissance d'attaque de l'ennemi. Le total des dégâts qui seront reçus par le héros est la résultante de la différence entre l'armure et la puissance d'attaque de l'ennemi.
 * Le héros perd de la vie à chaque fois qu'il se fait attaquer avec succès par un ennemi
 * Les ennemies peuvent attaquer le héros et lui faire des dégâts de valeurs différentes
-* Pour l'instant il y'a 3 types d'ennemies classer par la puissance des attaques : minion (dégâts 10), lieutenant minion(dégâts 30), chef minion (dégâts 100).
+* Pour l'instant il y'a 3 types d'ennemies classer par la puissance des attaques : minion (dégâts 10, vie 10), lieutenant minion(dégâts 30, vie 30), chef minion (dégâts 100, vie 100).
 
 ## Stories
 
